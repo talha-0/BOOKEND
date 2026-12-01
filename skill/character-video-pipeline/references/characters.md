@@ -153,6 +153,19 @@ No text other than the view labels. Natural colours, no sharpening.
 
 Check every panel against the reference (face shape, hairline, skin tone, ears) and regenerate panels that differ. Use the expression close-ups when writing end frames, and the hands panel when props drift.
 
+## 9b. Garment sheet (image editor)
+
+Make one for every character once the reference is approved. Crop the garment from the reference (a square around the chest and one sleeve) and upload (1) the reference and (2) that crop:
+
+```
+Create a garment reference sheet of the {garment} in these images, matching it exactly: the same {fabric} with the same {pattern, size and spacing}, the same {colour} (not {the colours it tends to drift to}), the same {neckline, fastening, sleeves}. Plain white background, photorealistic studio lighting, natural colours, true-to-life fabric detail, no sharpening, no oversaturation. Layout with small labels:
+Top row: the garment laid flat, front and back; then worn on a plain grey mannequin torso, front, three-quarter and side views; then as worn by a person in the scene's pose, seen from the camera's position.
+Bottom row: a large close-up swatch of the fabric at true scale showing the pattern and weave clearly; a close-up of the neckline and fastening; a close-up of a sleeve hem; and a plain colour patch of the fabric's base colour.
+Consistent pattern scale and colour in every view, no logos, no readable text other than the short labels.
+```
+
+Check that the pattern has the same scale and strength in every view and that the colour patch matches the reference. The sheet is image 3 of every end frame. A fine printed pattern is the hardest thing for the video generator to hold: if the study does not need one, choose a plain or boldly patterned garment.
+
 ## 10. Opening frame per video
 
 When one reference serves several behaviour versions, make each video's first start frame from it with an end-frame-style prompt (prompt-templates § End frame). Base it on the reference and describe that video's opening pose and expression (e.g. hand raised near the temple, worried, for the delirium version; hands resting, calm, for the control). Save it as `<video>/02_frames/start/start_0s.png`.

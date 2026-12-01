@@ -14,23 +14,27 @@ ffmpeg -sseof -0.1 -i "wan165-195s.mp4" -frames:v 1 -update 1 start_195s.png
 
 or `python scripts/extract_frame.py wan165-195s.mp4 -o start_195s.png` (`--first` for the first frame), or the Windows drag-and-drop tool. On Windows, quote paths with spaces.
 
-## 2. End frame (Nano Banana, every clip)
+## 2. End frame (image editor, every clip)
 
-Upload: (1) the start frame for this clip, (2) the character reference, then optionally (3) the sheet of the prop this clip's action touches.
+Upload, in this order: (1) the video's **opening frame**, (2) the character reference, (3) the garment sheet, (4) the sheet of the prop most at risk in this pose. Never upload a frame taken from a generated clip.
 
 ```
-Using the first image as the base, keep the exact same framing, camera angle, {fixed objects from the scene card} and lighting. Make the {person}'s face, {hair}, skin tone{, facial hair} and build match the second image exactly.{ The {prop} must match the third image.}
+Image 1 is the opening frame of the video. Keep everything in it that is not the person's pose exactly as it is: the same room, the same camera position, framing and lens, {fixed objects from the scene card}, in the same places. Keep exactly the same lighting, exposure, colour balance, contrast and softness as image 1, so this picture looks like another frame of the same continuous shot: not brighter, not darker, not sharper, not more saturated.
+Image 2 is the person. {Pronoun} face, age, hair, skin tone, skin texture and build must match image 2 exactly: {hair; two or three identifying features}, no deeper or extra lines, no added pores or spots, no sharper hair strands. {Pronoun} mouth is closed, lips together, no teeth visible.
+Image 3 is {pronoun} {garment}. It must match image 3 exactly: {fabric and colour, with the colours it must not become}, {pattern, "at the same size and strength"}, {cut: neckline, fastening, sleeves}.
+Image 4 is the {prop}. The {prop as worn} must match image 4 exactly.
 
-Change only {pronoun} pose: {head position; gaze and expression as physics, e.g. "eyes wide, brows drawn together, lips parted"}. The hand on the {side} side of the frame {exact hand position}, with {its props}. {Pronoun} other hand {rests still where}.
+The only thing that changes is {pronoun} pose: {head position; gaze and expression as physics; "lips closed"}. The hand on the {side} side of the frame {exact hand position}. {What must stay visible, e.g. "both ECG pads stay fully visible"}.
 
-Keep {every other prop with its place}. {Screen line, e.g. "Monitor shows HR 112, SpO2 94%, BP 152/88."} {Style card realism}, natural soft colours, soft natural detail, no oversaturation, no sharpening. Keep {pronoun} skin exactly as in the second image: the same wrinkles, neck lines, spots and hair pattern, no deeper or extra lines, no added pores or freckles, no sharper hair strands.
+Unchanged from image 1: {every prop with its place, by side of the frame}, {screen line, e.g. "the monitor showing HR 112, SpO2 94%, BP 152/88"}. {Pronoun} other hand {rests still where}, as in image 1. {Condition and style card realism}, soft natural detail.
 ```
 
-Generate 3–4, crop them to 16:9, run `check_end_frame.py` (face-and-neck texture against the reference, plus a side-by-side sheet), and pick by:
-- face closest to the reference, with texture between about 0.8 and 1.3× (reject over-textured candidates; don't blur them)
-- every prop present once, on the planned side
-- framing identical to the start frame
-- soft colours
+Generate 3, crop them to 16:9, measure each with `anchor_frame.py --measure`, and pick by:
+- pose and hand position as planned; every prop present once, on the planned side
+- face closest to the reference
+- measurements inside the limits (brightness 0.97–1.03×, room sharpness 0.80–1.25×, saturation 0.92–1.08×, face detail 0.80–1.25×, garment colour within 2, pattern 0.70–1.40×), or the closest to them
+
+Then match the pick to the opening frame with `anchor_frame.py … --pattern-max 1.0` (SKILL.md, Step 6a). Editors return frames that are consistently too saturated, so matching is the normal case, not the exception.
 
 Ignore "NSFW / credits refunded" results on medical or bed scenes. They're false positives; generate again.
 

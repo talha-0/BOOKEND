@@ -30,6 +30,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _ffmpeg import find_ffmpeg  # noqa: E402
 from normalize_frame import blur, box, ref_crop, soften_face, texture  # noqa: E402
 
 
@@ -106,14 +107,14 @@ def main():
     p.add_argument("--garment-ref")
     p.add_argument("--pattern-max", type=float, default=1.6,
                    help="largest gain on the garment pattern; 1.0 = only ever soften it, never strengthen")
-    p.add_argument("--ffmpeg", default="ffmpeg")
+    p.add_argument("--ffmpeg", help="path to ffmpeg (default: $FFMPEG, PATH, or a Flowframes install)")
     p.add_argument("--debug")
     p.add_argument("--measure", action="store_true", help="only print the frame's measurements; write nothing")
     a = p.parse_args()
 
     if a.make_mask:
         clips = [c for c in [a.input, a.output] + a.clips if c]
-        make_mask(a.make_mask, a.opening, clips, a.ffmpeg)
+        make_mask(a.make_mask, a.opening, clips, find_ffmpeg(a.ffmpeg))
         return
 
     size = (1920, 1080)

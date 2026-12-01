@@ -12,11 +12,11 @@ Make a long (5–10+ minute), single-shot, locked-camera video of one character 
 Video generators make 15–30 seconds at a time. Chaining clips by feeding each clip's last frame into the next works for a minute or two, then fails in predictable, compounding ways:
 
 - **Identity drift:** each clip copies the last frame slightly wrong. By about 4 minutes the person is someone else.
-- **Quality creep:** sharpness rose about 11× and saturation about 44% over 4:45 when processed frames (interpolated, upscaled, graded) were fed back in.
+- **Quality creep:** sharpness rose to 3.76× and saturation to 1.40× of the first clip over 4:45 when processed frames (interpolated, upscaled, graded) were fed back in, growing about 17% per 30 s clip.
 - **Prop loss:** small objects vanish when fingers open, or duplicate onto the wrong hand.
 - **Prompt beats image:** when the prompt and the start frame disagree, the model follows the prompt and reframes.
 
-The cure is to **anchor both ends of every clip**. Each clip's start frame comes from the raw previous clip, and its end frame is rebuilt from fixed references: one scene plate, one character reference, and one sheet per prop. Every step below builds those references, then uses them.
+The cure is to **anchor both ends of every clip**. Each clip's end frame is rebuilt from fixed references (the opening frame, one character reference, a garment sheet and one sheet per prop) and measured before use; its start frame is the raw last frame of the previous clip, corrected by region against the same references. Every step below builds those references, then uses them.
 
 ## How to run it: interactive steps
 
@@ -61,7 +61,7 @@ Start each turn with a one-line progress marker naming the step (steps run 0–9
 | 1 | Style | the look used in every image and clip prompt | style card in `project.md` |
 | 2 | Scene | setting, camera, lighting, fixed objects | `00_shared/scene/scene.png` |
 | 3 | Props | which props, where they sit, prop sheets | `00_shared/props/<prop>/` |
-| 4 | Characters | every visible detail of each person | `00_shared/characters/<name>/ref.png` + turnaround |
+| 4 | Characters | every visible detail of each person | `00_shared/characters/<name>/ref.png` + turnaround + garment sheet |
 | 5 | Behaviour & clip plan | arc, actions, ending poses, speech | `<video>/01_plan/clip_plan.csv` |
 | 6 | Clips | start frame, end frame, clip prompt, generation | `02_frames`, `03_prompts`, `04_raw` |
 | 7 | QC | per-clip checks and measurements | `06_qc` |
@@ -104,6 +104,7 @@ For each character, ask the detail questions in intake-menus § 4: role and cond
 3. **Add the person to the scene** with Nano Banana Pro: image 1 = the scene plate, image 2 = the face crop, plus prop sheets if needed. Make 4 candidates and pick the one where the scene is unchanged, the face matches, the hands suit the character and the props are on the right hand.
 4. **Nano Banana fixes only if needed**, one or two changes per pass. Discard any pass where the face shifts.
 5. **Turnaround sheet** (views, expressions, both hands with props).
+6. **Garment sheet:** crop the garment from the finished reference and have the image editor make a sheet of it (laid flat, worn, a close swatch of the fabric and pattern at true scale, a plain colour patch; `references/characters.md` § Garment sheet). It goes into every end frame, so the clothing's colour and pattern have their own reference. Then set the three boxes used by the frame checks (face and neck, a clean patch of fabric, the torso) and record them in the project card.
 
 Two failures this avoids, both seen in practice:
 - A person built from another character's image keeps that character's body and hands. A woman made from the man's frame kept his hands, so build every character from scratch.
@@ -115,34 +116,59 @@ Use a calm, neutral reference pose when one character appears in several behavio
 
 Ask about the arc (intake-menus § 5): an arc template or a custom one, intensity, phase timing, speech lines. Split the runtime into phases, give each clip one main action and a **different ending pose** (rotation list in `references/behaviour-library.md`), and plan which few clips carry speech. Intensity follows the purpose: restrained for research stimuli, clearly recognisable for training (behaviour-library § 1). Re-run `new_project.py` with `--slots` to write each video's `clip_plan.csv`, then fill in the actions. For matched variants, keep the clip count, timing and framing identical, so the versions differ only in the studied variable.
 
-### Step 6: Per-clip loop (repeat for every clip)
+### Step 6: End frames, then the clip loop
 
-For each clip, give exactly these three things, in this order:
+Every clip gets a start frame and an end frame. The end frames do not depend on any generated clip, so make and check them for the whole plan first, then chain the clips.
 
-1. **Start frame:** the last frame of the raw previous clip (`python scripts/extract_frame.py <clip> -o start_<s>s.png`, or the Windows drag-and-drop tool). For the first clip, use the character's opening frame, made from the reference.
-2. **End frame prompt** (Nano Banana): upload the start frame (for room and framing), the character reference (for the face) and the relevant prop sheet, then describe only the new ending pose, the full prop list, any fixed screen contents and the style card's anti-creep words. Template: `references/prompt-templates.md` § End frame.
+**6a. End frames for the whole plan** (image editor, 3 candidates per clip):
 
-   Before any Nano Banana image becomes a start or end frame, centre-crop it to exactly 16:9 at the video size:
+1. Inputs, in this order: (1) the video's **opening frame**, for room, camera and light; (2) the **character reference**, for the face; (3) the **garment sheet**, for the clothing; (4) the sheet of the prop most at risk in that pose. Never give a frame taken from a generated clip: an end frame built from a generated frame carries that clip's drift forward. Template: `references/prompt-templates.md` § End frame.
+2. The prompt changes only the pose. Every end frame shows the **mouth closed, lips together**: teeth visible in a boundary frame change the face in the next clip. This is a rule for boundary frames only; inside a clip the person may speak.
+3. Centre-crop every candidate to exactly 16:9 at the video size before using or measuring it:
 
    ```
-   ffmpeg -i end_60s_raw.png -vf "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=1920:1080" end_60s.png
+   ffmpeg -i end_60s_1.png -vf "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)',scale=1920:1080:flags=lanczos" end_60s_1_169.png
    ```
 
-   Nano Banana's "16:9 2k" is 2752×1536, a little wider than 16:9. Wan crops it silently, so the clip won't quite match the frame you checked.
+   The editor's "16:9 2k" is 2752×1536, a little wider than 16:9. The generator crops it silently, so the clip won't match the frame you checked.
+4. **Measure** every candidate against the opening frame and the reference (nothing is changed):
 
-   Then check the candidates and the start frame against the character reference, and fix only the face:
-   - `python scripts/check_end_frame.py --start start_60s.png --reference <ref>.png --face x,y,w,h -o check_60s.jpg end_60s_1.png end_60s_2.png …` measures face-and-neck texture against the reference (1.0 = the reference's skin) and writes a side-by-side sheet. Pick the candidate that looks most like the reference with texture between about 0.8 and 1.3×. Reject over-textured ones, or generate again; don't blur them.
-   - `python scripts/normalize_frame.py end_60s.png <clip-1 first frame>.png end_60s.png --face x,y,w,h --face-ref <ref>.png` lowers saturation to clip 1's and softens skin-and-hair detail inside the face box only, until it matches the reference. Do the same for every start frame, adding `--cap-sharpness 1.3`: Wan sharpens the whole frame a little every clip (V3's last frames went 0.95×, 1.55×, 1.86×, 2.04× of clip 1 over four clips) and the next clip starts from it, so it compounds; the cap is the smallest blur that stops the climb. Keep the untouched copy beside each.
+   ```
+   python scripts/anchor_frame.py end_60s_1_169.png x.png --opening start_0s.png --mask static_mask.png \
+       --face x,y,w,h --face-ref <ref>.png --garment-patch x,y,w,h --torso x,y,w,h --garment-ref <ref>.png --measure
+   ```
 
-   Why: on older faces especially, Wan adds skin texture over a clip (crosshatched wrinkles, freckle patterns, crunchy neck lines; V2's last frames measured up to 1.9× the reference) and Nano Banana redraws hair and skin lines. The person then looks like someone else, and blurring the whole frame to compensate only makes everything soft. The face box (x,y,w,h on 1920×1080, face and neck) is set once per video from the opening frame and kept in the project card.
-3. **Clip prompt:** bilingual JSON (format below), with the start pose matching the start frame and the ending matching the end frame.
+   It reports room brightness and sharpness relative to the opening frame, face skin detail relative to the reference, and garment colour distance and pattern strength. Working limits: brightness 0.97–1.03×, room sharpness 0.80–1.25×, saturation 0.92–1.08×, face detail 0.80–1.25×, garment colour within 2 units, pattern 0.70–1.40×. Image editors return frames that are consistently too saturated (6–19% in the ICU project), so expect to correct every pick.
+5. Show the candidates side by side (`scripts/contact_sheet.py`). The user picks one per clip for pose and props: every prop present once, on the planned side, the hand where the pose requires.
+6. **Match** each pick to the opening frame: the same command without `--measure`, writing `end_<s>s.png`, with `--pattern-max 1.0` so a pattern can only be softened. It aligns overall colour on the static area, takes the static room from the opening frame, turns face detail down to the reference only where it is above it, and moves the garment's colour to the reference. Nothing is sharpened and there is no whole-frame blur. **Propose this step to the user in plain words before the first time it is run**, and keep the before-and-after numbers.
+
+The boxes (on the video size) are set once per character and recorded in the project card: `--face` (face and neck), `--garment-patch` (a small patch of clean fabric on the chest), `--torso` (the area where the garment can be). The **static mask** is the part of the picture that never moves. Build it from the clips made so far and rebuild it as clips are added (`python scripts/anchor_frame.py --make-mask static_mask.png --opening start_0s.png <clips…>`); before the first clip exists, use the mask of an earlier video of the same room, or generate the first two clips and build it from them.
+
+**6b. The clip loop** (repeat for every clip):
+
+1. **Start frame:** the true last frame of the **raw** previous clip (`python scripts/extract_frame.py <clip> -o start_<s>s_raw.png`), then corrected by region against the references:
+
+   ```
+   python scripts/anchor_frame.py start_60s_raw.png start_60s.png --opening start_0s.png --mask static_mask.png \
+       --face x,y,w,h --face-ref <ref>.png --garment-patch x,y,w,h --torso x,y,w,h --garment-ref <ref>.png
+   ```
+
+   The generator adds skin detail and sharpens the room a little in every clip (raw last frames in the ICU project carried 1.1–1.7× the reference's skin detail), and the next clip starts from whatever it is given. The correction restores the room from the opening frame, turns the face back to the reference's level and matches the garment. Append its one-line report to `02_frames/start/correction_log.txt`. For the first clip, the start frame is the opening frame itself. Never take a start frame from an interpolated, graded or re-encoded file.
+2. **Clip prompt:** from the fixed skeleton (below), with the start pose matching the start frame and the ending matching the end frame.
+3. **Generate** with the start frame and the end frame in the start and end slots.
+
+**Checkpoint after the first 3–4 clips. Do not chain the whole video blind.** Stop and compare crops of the **garment** (chest and a sleeve) and of the **bedding or other soft furnishings** with the opening frame, by eye and with `--measure`. Fine printed pattern on fabric is where endpoint anchoring is weakest: in the ICU project a faint grey motif turned bolder and purple from the fifth clip on, while every end frame kept the original, and the correction's pattern reading (brightness detail in one chest patch) did not show it. If the pattern or its colour is moving, fix it before continuing: a plainer garment, a stronger garment sentence in the clip prompt, or a correction that also restores the pattern's colour.
+
+**Clip length:** prefer 15 s clips. In the ICU project 30 s clips let the face and exposure wander further between anchors; the same video rebuilt in 15 s clips held.
+
+A simpler fallback when no static mask can be built (a moving background): `scripts/check_end_frame.py` and `scripts/normalize_frame.py --face … --face-ref …` check and soften the face only; add `--cap-sharpness 1.3` for start frames.
 
 When Claude runs the generations, use `scripts/hf_batch.py` (on Windows: `scripts/hf_batch.ps1`; parallel jobs, downloads, contact sheet), with one run folder per generation:
-- start frames: `02_frames/start/_takes/start_<s>s/`
+- start frames: `02_frames/start/` (raw and corrected, with the correction log)
 - end frames: `02_frames/end/_takes/end_<s>s/`
 - clips: `04_raw/_runs/<prefix><start>-<end>s/`
 
-Then copy the chosen frame to `02_frames/start|end/` and move the chosen take to `04_raw/<prefix><start>-<end>s.mp4`. Keep a running state between turns: the current slot, the last ending pose, ending poses and speech lines already used, and the user's corrections. When the user uploads a clip, review it (Step 7) before writing the next prompt.
+Then copy the chosen end frame to `02_frames/end/` and move the chosen take to `04_raw/<prefix><start>-<end>s.mp4`. Keep a running state between turns: the current slot, the last ending pose, ending poses and speech lines already used, and the user's corrections. When the user uploads a clip, review it (Step 7) before writing the next prompt.
 
 ### Step 7: QC
 
@@ -154,12 +180,14 @@ Check per clip (`references/qc-checklist.md`):
 - screens stayed realistic
 - there's no exposure flash in the first second
 - the size is exactly as planned
+- the garment's colour and pattern still match the garment sheet (compare crops of the chest and a sleeve with the opening frame; a slow change in a printed pattern is easy to miss clip by clip)
+- bedding, upholstery and other soft textures have not turned hard or over-sharp
 
 Run `scripts/analyze_clips.py --reference <ref>` on every batch. Flag sharpness above 2× or saturation above 1.15× the first clip, wrong sizes, and dark dips. For drifted runs, regenerate forward from the last good clip with anchored frames instead of hiding the drift with grading.
 
 ### Step 8: Post-production
 
-- **Assembly:** `python scripts/assemble.py <video>/04_raw -o <video>/07_final/full_video.mp4` joins the approved takes frame-exactly (each clip drops its last frame, because the next clip starts on it), grades every clip to clip 1's look, matches room-sound loudness, and eases brightness into any join that steps more than 1%. Wan's exposure can jump up to 8% at a join, which reads as a flicker; measure the joins, never eyeball them. Ask before encoding whether the look should be softer than clip 1 (`--sat-target 0.92 --sharp-target 0.8` was the ICU choice). Run with `--plan-only` first to see the per-clip grades and join steps.
+- **Assembly:** with corrected start frames and measured end frames a **plain join** is the default: join the approved takes frame-exactly, each clip dropping its last frame because the next clip starts on it, with no grading. Do not add blur, colour or loudness changes unless the user asked; propose them first. When clips do need it, `python scripts/assemble.py <video>/04_raw -o <video>/07_final/full_video.mp4` joins the same way and also grades every clip to clip 1's look, matches room-sound loudness, and eases brightness into any join that steps more than 1%. Wan's exposure can jump up to 8% at a join, which reads as a flicker; measure the joins, never eyeball them. Ask before encoding whether the look should be softer than clip 1 (`--sat-target 0.92 --sharp-target 0.8` was the ICU choice). Run with `--plan-only` first to see the per-clip grades and join steps.
 - **Interpolation (optional):** RIFE 4× on the assembled master only, never on frames fed back to the generator. Flowframes works on short clips but fails on a multi-minute master (it reads 0 frames, then cancels), so use `python scripts/rife_interpolate.py <master>.mp4 <video>/05_post/120fps/<name>-4x-RIFE-RIFE3.1-120fps.mp4`. It runs in the background for hours (about 5 h for 6 minutes at 4× on a laptop GPU), resumes after an interruption, and needs about 200 GB of temporary space.
 - **Colour:** anchored clips need little grading beyond `assemble.py`. For manual grades use `scripts/fix_clips.py --grades grades.json`, or DaVinci Resolve.
 - **Exposure flash:** `scripts/drop_dark_frames.py <video> --at <second>`. If it reports that brightness did not recover, it is a step at a join, not a dip: use the assembly's join ramps.
@@ -179,13 +207,13 @@ Reuse the clip plan, scene plate, prop sheets, style card and prompt skeleton. C
 
 1. **One scene plate and one reference per character, forever.** Every end frame and repair is built against them.
 2. **Build each character from scratch:** Soul Cinema face, then added into the scene plate. Never derive one person from another person's image.
-3. **Start frames come from the raw generator download only,** never from interpolated, upscaled, graded or exported files.
-4. **Every clip gets a start frame and an end frame.** Images go in the start/end frame slots, not reference slots, because a reference slot lets the model rebuild the shot.
+3. **Start frames come from the raw generator download only,** never from interpolated, upscaled, graded or exported files, and are corrected by region against the references before reuse.
+4. **Every clip gets a start frame and an end frame.** Images go in the start/end frame slots, not reference slots, because a reference slot lets the model rebuild the shot. End frames are built from the opening frame and the reference sheets, never from a generated frame, are measured before use, and show the mouth closed.
 5. **The prompt never contradicts the frames.** Say "the monitor stays as it is in the first frame" rather than stating numbers, and describe the starting pose exactly as the frame shows it.
 6. **Describe hands by screen side and by the prop they carry:** "the hand on the right side of the frame (the hand with the oximeter clip)". Never write "his right hand", because models resolve left and right inconsistently. By default one hand moves and the other stays still. When the behaviour needs both hands (gripping the table edge), keep hand props on one hand and describe what each hand does by screen side.
 7. **The camera never moves, and the prompt never mentions movement.** Words like "handheld", "drift", "push-in" and "close-up" are permissions to move.
 8. **Restraint by vocabulary, scaled to the purpose.** Models exaggerate motion, so actions are "slow", "small", "with still pauses between". For training videos, where signs must be recognisable, use "clearly", "visibly" and "noticeably faster", but still never "violent", "thrashing" or "screaming".
-9. **Measure, don't eyeball:** run `analyze_clips.py` on every batch.
+9. **Measure, don't eyeball:** run `analyze_clips.py` on every batch, measure every end frame before it is used, and check garment and bedding crops after the first 3–4 clips before generating the rest.
 10. **Re-roll before rewriting.** If one detail fails on an otherwise good prompt, generate again first.
 
 ## Writing clip prompts
@@ -224,7 +252,8 @@ During intake, each turn is the progress marker, at most three lines confirming 
 - `scripts/analyze_clips.py`: sharpness, saturation, brightness, size, fps and dark dips per clip, plus a face contact sheet against the reference.
 - `scripts/fix_clips.py`: batch per-clip grades, frame rate, size, joined output.
 - `scripts/check_end_frame.py`: face-and-neck texture of the start frame and each end-frame candidate against the character reference, plus a side-by-side sheet.
-- `scripts/normalize_frame.py`: saturation back to clip 1's, and face-only softening of skin and hair detail to the reference's texture (no whole-frame blur).
+- `scripts/anchor_frame.py`: the main frame tool. Builds the static mask from clips; measures a frame against the opening frame and the references; corrects it by region (room restored from the opening frame, face detail to the reference, garment colour and pattern matched). Used on every end frame and every start frame.
+- `scripts/normalize_frame.py`: the simpler fallback: saturation back to clip 1's, and face-only softening of skin and hair detail to the reference's texture.
 - `scripts/assemble.py`: frame-exact joins, per-clip grade to clip 1, loudness matching, brightness ramps into the joins; writes a plan JSON.
 - `scripts/rife_interpolate.py`: 2×/4×/8× RIFE on a finished master outside the Flowframes GUI; resumable.
 - `scripts/drop_dark_frames.py`: detect and cut an exposure dip near a given time.
@@ -232,4 +261,4 @@ During intake, each turn is the progress marker, at most three lines confirming 
 
 Commands in the references show `hf_batch.py`. On Windows, run `hf_batch.ps1` with the same options (`-Model`, `-PromptFile`, `-Image a,b`, `-Param k=v,k=v`, `-Count`, `-Out`, `-Tag`, `-Sheet`).
 
-All scripts need Python 3 and ffmpeg. They find ffmpeg from `--ffmpeg`, the `FFMPEG` environment variable, `PATH`, or a Flowframes install. `analyze_clips.py`, `check_end_frame.py`, `normalize_frame.py` and `assemble.py` also need `pip install numpy pillow`; `rife_interpolate.py` needs rife-ncnn-vulkan (bundled with Flowframes). `hf_batch.py` needs the Higgsfield CLI.
+All scripts need Python 3 and ffmpeg. They find ffmpeg from `--ffmpeg`, the `FFMPEG` environment variable, `PATH`, or a Flowframes install. `analyze_clips.py`, `anchor_frame.py`, `check_end_frame.py`, `normalize_frame.py` and `assemble.py` also need `pip install numpy pillow`; `rife_interpolate.py` needs rife-ncnn-vulkan (bundled with Flowframes). `hf_batch.py` needs the Higgsfield CLI.

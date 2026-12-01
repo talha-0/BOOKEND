@@ -58,3 +58,17 @@ Gradual drift is invisible from one clip to the next. Read the trend down the ta
 - [ ] Scene plate: camera and framing as the scene card; nothing left of a person; room for hand movements.
 - [ ] Character reference: the face matches the chosen Soul face; the scene is unchanged from the plate; hands and body fit the person; props on the planned side; natural colours.
 - [ ] Prop sheets: every view the same object; as-worn views match the reference; no brands or stray text.
+- [ ] Garment sheet: the pattern has the same scale, strength and colour in every view; the colour patch matches the reference.
+
+## End frames (before any clip is generated)
+
+- [ ] Built from the opening frame, the character reference, the garment sheet and a prop sheet; never from a generated frame.
+- [ ] Mouth closed, lips together.
+- [ ] Cropped to exactly the video size.
+- [ ] Measured with `anchor_frame.py --measure`, then matched to the opening frame; before-and-after numbers kept.
+
+## After the first 3–4 clips (before generating the rest)
+
+- [ ] Garment crops (chest and a sleeve) against the opening frame: pattern colour, weight and scale unchanged.
+- [ ] Bedding and other soft textures: not harder or sharper than in the opening frame.
+- [ ] The start-frame correction log shows face detail returned to about 1.05× of the reference at every boundary.
