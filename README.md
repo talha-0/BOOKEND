@@ -35,7 +35,13 @@ We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera 
   <img src="assets/v1_vs_v4.jpg" alt="Naive chaining (V1) against BOOKEND (V4) at 0:00, 1:30, 3:00 and 4:40" width="100%">
 </p>
 
-*Naive chaining against BOOKEND at the same four times. Top: the project's first video (V1, first pass). By 3:00 the patient is a different man, the picture is over-sharpened and warmer, the camera has moved closer, the pulse oximeter has left his finger and the monitor readings have changed. Bottom: V4, made with BOOKEND. Each video shows the full frame and a zoom on the face; frames are raw generator output, only resized. The two videos show different characters and behaviours, so this illustrates the drift; it is not a controlled comparison.*
+*Naive chaining against BOOKEND at the same four times. Top: the project's first video (V1, first pass). By 3:00 the patient is a different man, the picture is over-sharpened and warmer, the camera has moved closer and the monitor readings have changed. Bottom: V4, made with BOOKEND. Each video shows the full frame and a zoom on the face; frames are raw generator output, only resized. The two videos show different characters and behaviours, so this illustrates the drift; it is not a controlled comparison.*
+
+<p align="center">
+  <img src="assets/v1_vs_v4_details.jpg" alt="Gown, hand with props, and monitor in V1 and V4 at the same four times" width="100%">
+</p>
+
+*The same frames, cropped to the gown, the hand with its props, and the monitor. Naive chaining: the gown's fabric turns hard and ridged, the tape, IV dressing and wristband change shape and position, the hand has left the picture by 4:40, and the monitor's colours and readings change. BOOKEND: the gown keeps its cut, buttons and electrode pads, and the oximeter, IV line and wristband stay on the same hand. Two things still change in V4: the gown's printed pattern becomes bolder, and the monitor's digits do not stay at their starting values.*
 
 **Limitations** (measured on the same video, see [`data/v4_sample/qc/`](data/v4_sample/qc)):
 
@@ -111,7 +117,7 @@ See [`data/README.md`](data/README.md).
 | `data/v4_sample/video/` | first 30 s of V4 at 120 fps | 14 MB |
 | `data/v4_sample/build/` | the scripts that made V4 (end frames, chaining, assembly) | 28 KB |
 
-**Full videos:** the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0) holds, at 120 fps, the full 6-minute V4 video made with BOOKEND and the naive-chaining baseline (V1, made before the method) that the results compare against.
+**Full videos:** the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0) holds, at 120 fps, the full 6-minute V4 video made with BOOKEND and the V1 video, made before the method. In the V1 file, the first 1:45 is the original naive chain and the rest was regenerated from raw frames; the 3.76× figure above was measured on the original first-pass clips, which are not in the release.
 
 All people in the videos are synthetic, generated from text prompts; no patient data is involved.
 
