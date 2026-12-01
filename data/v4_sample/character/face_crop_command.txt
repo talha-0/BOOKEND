@@ -1,0 +1,2 @@
+ffmpeg -i _candidates/soul_cinema/soul_1.png -vf "crop=660:640:700:10" woman_v4_face_soul1.png
+(head and shoulders only, so Nano Banana takes identity from it, not the room)

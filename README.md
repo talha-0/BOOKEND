@@ -1,0 +1,154 @@
+# BOOKEND: Bounding Open-ended Output with Keyframe Endpoints for Non-compounding Drift
+
+*Long-horizon video generation with reference-anchored keyframes*
+
+*Muhammad Talha Khan, Anil Mathur*
+Behavioral Research Lab, Hofstra University
+
+Paper: [BOOKEND: Bounding Open-ended Output with Keyframe Endpoints for Non-compounding Drift](#) *(link to be added)*
+
+## Overview
+
+Current video generators produce 15–30 seconds at a time. A long single take is usually made by chaining clips, feeding each clip's last frame into the next. The errors then compound:
+
+- the person slowly turns into someone else
+- sharpness and saturation creep upward
+- small props vanish or duplicate
+
+BOOKEND bounds that drift by anchoring **both ends of every clip**:
+
+- **Start frame:** the previous clip's raw last frame, corrected region by region against the opening frame.
+- **End frame:** rebuilt from a fixed set of references: one empty scene plate, one reference per character, and one sheet per prop or garment.
+
+Each clip can still wander inside its 15 seconds, but it has to land on a frame drawn from the same references. Drift therefore stops building up from clip to clip.
+
+We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera videos of ICU patients, with and without delirium, made for a behavioural research study. Each video is chained from twenty-four 15 s clips (Wan 3.0) and then interpolated to 120 fps.
+
+**Results** (the 6-minute calm-control video, V4, compared with the same project's first video, made by naive chaining):
+
+- Naive chaining reached **3.76× sharpness** and **1.40× saturation** of the first clip within 4–5 minutes.
+- With BOOKEND, room brightness at every clip start stays within **1.00–1.03×** and saturation within **1.04–1.06×** of the opening frame over the full 6 minutes. Inside a clip, saturation peaks around 1.16× and resets at the next clip, with no build-up.
+- End frames are measured before use. Every raw candidate came out **6–19% more saturated** than the opening frame. After correction they sit at 1.00–1.02× brightness, 0.93–1.03× saturation and 0.95–1.05× room sharpness.
+- Identity holds across all 24 clips, and the five worn props (oximeter, wristband, IV line, cannula, ECG pads) stay in place on the same hand. The ECG lead clips and the wristband print change slightly.
+
+**Limitations** (measured on the same video, see [`data/v4_sample/qc/`](data/v4_sample/qc)):
+
+- The gown's fine pattern drifts from faint grey to bolder purple from about 1:15, reaching 1.6–2× contrast, although every end frame keeps the original pattern.
+- Bedding and bed-rail edges outside the static area sharpen 2–3× by 6:00.
+
+## Pipeline
+
+<p align="center">
+  <img src="assets/bookend.svg" alt="BOOKEND pipeline" width="100%">
+</p>
+
+| Step | Decides | Saved as |
+| --- | --- | --- |
+| 0 Brief | purpose, videos and how they differ, length, generator | `project.md`, folder tree |
+| 1 Style | the look pasted into every image and clip prompt | style card |
+| 2 Scene | empty scene plate: setting, camera, light, fixed objects | `00_shared/scene/scene.png` |
+| 3 Props | prop sheets: angles, materials, internals | `00_shared/props/<prop>/` |
+| 4 Characters | Soul Cinema face added into the scene plate; gown sheet; turnaround | `00_shared/characters/<name>/` |
+| 5 Behaviour | arc, one action and a distinct ending pose per clip, speech | `<video>/01_plan/clip_plan.csv` |
+| 6 Clips | corrected start frame, measured end frame, clip prompt, generation | `02_frames`, `03_prompts`, `04_raw` |
+| 7 QC | identity, props, camera, sharpness and saturation per clip | `06_qc` |
+| 8 Post | join, optional smoothing, RIFE 4× to 120 fps | `05_post`, `07_final` |
+| 9 Variants | the next matched video, reusing everything shared | `V<n>_…` |
+
+## Repository layout
+
+```
+skill/character-video-pipeline/   the method as an installable Claude Code skill
+  SKILL.md                        step-by-step guide (the agent follows it interactively)
+  references/                     intake menus, prompt templates, behaviour library, QC checklist, troubleshooting
+  scripts/                        Python and PowerShell tools (below)
+  assets/project-template.md      project card template
+data/v4_sample/                   inputs, prompts, frames, measurements and a 30 s excerpt of V4
+assets/bookend.svg                pipeline figure
+```
+
+## Installation
+
+```bash
+git clone https://github.com/talha-0/BOOKEND.git
+cd BOOKEND
+pip install -r requirements.txt
+```
+
+You also need:
+
+- **ffmpeg:** on `PATH`, in `$FFMPEG`, or from a Flowframes install.
+- **Higgsfield CLI:** logged in, for Soul Cinema, Nano Banana Pro and Wan 3.0. Check with `higgsfield account status`.
+- **rife-ncnn-vulkan (optional):** for 120 fps. Flowframes bundles it.
+
+To use the method as a Claude Code skill, copy the skill folder into your skills directory:
+
+```bash
+cp -r skill/character-video-pipeline ~/.claude/skills/
+```
+
+Then ask Claude Code for a long video of one character in one place. It walks you through steps 0–9 with menus.
+
+## Data
+
+See [`data/README.md`](data/README.md).
+
+| Path | Description | Size |
+| --- | --- | --- |
+| `data/v4_sample/scene/` | empty ICU scene plate and its prompt | 5.5 MB |
+| `data/v4_sample/character/` | Soul Cinema face crop, character reference, gown sheet, turnaround, prompts | 17 MB |
+| `data/v4_sample/props/` | oximeter prop sheet and prompt | 4 MB |
+| `data/v4_sample/plan/` | 24-clip plan and end-frame picks | 25 KB |
+| `data/v4_sample/prompts/` | all 24 end-frame prompts and 24 clip prompts, plus the script that writes them | 240 KB |
+| `data/v4_sample/frames/` | opening frame, five corrected end frames, both correction logs | 17 MB |
+| `data/v4_sample/qc/` | end-frame measurements before and after correction, face and drift sheets | 1.9 MB |
+| `data/v4_sample/video/` | first 30 s of V4 at 120 fps | 14 MB |
+| `data/v4_sample/build/` | the scripts that made V4 (end frames, chaining, assembly) | 28 KB |
+
+**Full videos:** the four 6-minute videos (30 fps and 120 fps) are attached to the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0) because of file size.
+
+All people in the videos are synthetic, generated from text prompts; no patient data is involved.
+
+## Quick start
+
+```bash
+S=skill/character-video-pipeline/scripts
+
+# 0. Project folders for matched videos, with clip slots
+python $S/new_project.py --root "My Project" --videos V1_delirium V2_control --prefix wan --length 360 --clip 15
+
+# 6. Generate candidates through the Higgsfield CLI (one run folder per generation, prompt and inputs saved)
+python $S/hf_batch.py nano_banana_pro --prompt-file end_15s_prompt.txt \
+    --image start_0s.png --image ref.png --image gown_sheet.png --param aspect_ratio=16:9 --param resolution=2k \
+    --count 3 --out end/_takes/end_15s --tag end_15s --sheet
+python $S/hf_batch.py wan3_0 --prompt-file wan0-15s_en.txt --start-image start_0s.png --end-image end_15s.png \
+    --param duration=15 --param resolution=1080p --param aspect_ratio=16:9 --param generate_audio=true \
+    --count 1 --out 04_raw/_runs/wan0-15s --tag wan0-15s
+
+# 6. Start frame for the next clip: raw last frame, corrected per region against the opening frame
+python $S/extract_frame.py wan0-15s.mp4 -o start_15s_raw.png
+python $S/anchor_frame.py --make-mask static_mask.png --opening start_0s.png wan*.mp4
+python $S/anchor_frame.py start_15s_raw.png start_15s.png --opening start_0s.png --mask static_mask.png \
+    --face 745,55,410,500 --face-ref ref.png --garment-patch 790,610,360,100 --torso 330,470,1250,570 --garment-ref ref.png
+
+# 6. Measure an end-frame candidate before use (nothing is changed)
+python $S/anchor_frame.py end_15s_1.png x.png --opening start_0s.png --mask static_mask.png \
+    --face 745,55,410,500 --face-ref ref.png --garment-patch 790,610,360,100 --torso 330,470,1250,570 --garment-ref ref.png --measure
+
+# 7. Drift report across clips
+python $S/analyze_clips.py --reference start_0s.png 04_raw/*.mp4
+
+# 8. Join and interpolate to 120 fps
+python $S/assemble.py 04_raw/wan*.mp4 -o full_video.mp4 --plan-only   # shows the planned joins and fixes first
+python $S/rife_interpolate.py full_video.mp4 full_video_120fps.mp4 --factor 4 --model rife-v3.1
+```
+
+Each script prints its full options with `--help`. [`data/v4_sample/build/`](data/v4_sample/build) holds the exact scripts that chained V4 end to end.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## AI use disclosure
+
+All code and documentation written with the help of Claude Code. All images and videos were generated with the models listed in [`data/README.md`](data/README.md): Soul Cinema, Nano Banana Pro and Wan 3.0 through Higgsfield, and RIFE 3.1 for frame interpolation.

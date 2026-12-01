@@ -1,0 +1,132 @@
+# Prompt templates
+
+Contents: 1. Frame commands · 2. End frame · 3. Frame repair · 4. Cleanup only · 5. Drift transition · 6. Clip prompt (skeleton) · 7. Clip prompt (ICU example, EN + ZH) · 8. Lock sentences
+
+Replace everything in `{braces}` from the project card (style card, scene card, character detail sheet, prop list). Keep everything else word for word across clips, because consistency between prompts is what makes clips behave alike. Scene, character and prop sheet prompts are in `scene.md`, `characters.md` and `props.md`.
+
+## 1. Frame commands
+
+Last frame of a clip (use the RAW generator download):
+
+```
+ffmpeg -sseof -0.1 -i "wan165-195s.mp4" -frames:v 1 -update 1 start_195s.png
+```
+
+or `python scripts/extract_frame.py wan165-195s.mp4 -o start_195s.png` (`--first` for the first frame), or the Windows drag-and-drop tool. On Windows, quote paths with spaces.
+
+## 2. End frame (Nano Banana, every clip)
+
+Upload: (1) the start frame for this clip, (2) the character reference, then optionally (3) the sheet of the prop this clip's action touches.
+
+```
+Using the first image as the base, keep the exact same framing, camera angle, {fixed objects from the scene card} and lighting. Make the {person}'s face, {hair}, skin tone{, facial hair} and build match the second image exactly.{ The {prop} must match the third image.}
+
+Change only {pronoun} pose: {head position; gaze and expression as physics, e.g. "eyes wide, brows drawn together, lips parted"}. The hand on the {side} side of the frame {exact hand position}, with {its props}. {Pronoun} other hand {rests still where}.
+
+Keep {every other prop with its place}. {Screen line, e.g. "Monitor shows HR 112, SpO2 94%, BP 152/88."} {Style card realism}, natural soft colours, soft natural detail, no oversaturation, no sharpening. Keep {pronoun} skin exactly as in the second image: the same wrinkles, neck lines, spots and hair pattern, no deeper or extra lines, no added pores or freckles, no sharper hair strands.
+```
+
+Generate 3–4, crop them to 16:9, run `check_end_frame.py` (face-and-neck texture against the reference, plus a side-by-side sheet), and pick by:
+- face closest to the reference, with texture between about 0.8 and 1.3× (reject over-textured candidates; don't blur them)
+- every prop present once, on the planned side
+- framing identical to the start frame
+- soft colours
+
+Ignore "NSFW / credits refunded" results on medical or bed scenes. They're false positives; generate again.
+
+## 3. Frame repair (when a start frame has drifted)
+
+Upload the drifted frame + the reference:
+
+```
+Make this {person}'s face, {hair}, skin tone{, facial hair} and build match the reference image exactly. Keep {every prop with its place}. {Screen line.} Natural, soft colours with no oversaturation and no sharpening. Keep the pose, framing and {room} identical.
+```
+
+A repaired start frame no longer matches the previous clip's last frame exactly, so the join may show. Anchoring with end frames makes repairs rare.
+
+## 4. Cleanup only (keep the face as is)
+
+```
+Remove the sharpening halos and oversaturation. Keep the {person}'s face, pose, framing and everything else exactly the same.
+```
+
+## 5. Drift transition (when the previous clip ends on a drifted face)
+
+Best: regenerate forward from the last clip whose face still matches the reference, with anchored start and end frames.
+
+If that isn't possible:
+- Start frame: the drifted last frame, cleaned with template 4.
+- End frame: a reference-matched frame in the next planned pose. The model changes the face gradually over 30 s, which is far less visible than a cut.
+
+Last resort: start from a reference-matched frame and put a 1-second cross-dissolve at the join.
+
+## 6. Clip prompt (skeleton)
+
+Output as a JSON array, seedance-director style: `[{"lang":"en","prompt":"..."},{"lang":"zh","prompt":"..."}]`. The ZH prompt is a native rewrite of the EN (≤ 1,800 characters), with spoken lines kept in their original language. For a start-frame-only clip, replace the begins/ends sentence with "The video begins exactly on the provided first frame and keeps its composition, framing, lighting, and color unchanged.", and end with "{Pronoun} holds this pose" instead of "matching the last frame".
+
+```
+Style & Mood: {style card realism}. The video begins exactly on the provided first frame and ends exactly on the provided last frame, keeping the framing, lighting, and color unchanged throughout. {Style card light}, face and hands fully lit, natural soft colors, soft natural detail, gentle contrast. {Pronoun} skin texture stays exactly as in the first frame throughout: no added wrinkles, lines or skin detail. Locked-off static camera on a tripod, {angle from the scene card}. No pan, no tilt, no zoom, no push-in, no reframing, no cut. Only the {person} moves; {fixed objects} stay exactly where they are. {One lock sentence per prop — § 8.}
+
+Dynamic Description: The {person} begins in the exact pose of the first frame, {start pose, naming "the hand on the {side} side of the frame (the hand with the {prop})"}. Only this hand moves. {Pronoun} other hand stays resting still {where} the entire time. All movements are slow and small, spread evenly across the full {15|30} seconds, with still pauses between them where {pronoun} only breathes and blinks. {Beats: 6–10 short sentences for 30 s, 4–6 for 15 s; eyes, brows, lips and one hand; "A still pause." between groups.} {Ending pose}, matching the last frame. {Breathing line.} {Body anchor, e.g. "Her head stays against the pillow."}
+
+Static Description: The {setting} as shown in the first and last frames. {Screen line: "The monitor display stays as it is in the frames."} No other people.
+
+Audio: {the project's fixed audio line, word for word; for a speech clip, the line first, quoted and described as planned (whispered, hoarse), then the same fixed sounds}
+```
+
+**Generated sound:** turn the generator's audio on (`generate_audio=true` on Wan 3.0) and end every clip prompt with the same fixed audio line from the project card, word for word. Clips then sound alike, and only small changes remain at the joins. The ICU project's line:
+
+> Audio: Quiet, slightly fast breathing, a soft steady hiss of oxygen from the nasal cannula, and steady monitor beeps at a regular pace. No music, no other voices.
+
+**Sound in post instead:** turn generator audio off for clips without speech, and lay one continuous track in the editor (SKILL.md Step 8).
+
+Breathing that carries the behaviour (e.g. a panic attack) is also described visibly in the Dynamic Description ("shoulders rise with each fast, shallow breath").
+
+## 7. Clip prompt (ICU example, EN + ZH)
+
+EN:
+
+```
+Style & Mood: Realistic medical documentary. The video begins exactly on the provided first frame and ends exactly on the provided last frame, keeping the framing, lighting, and color unchanged throughout. Soft, even frontal light, face and hands fully lit, natural soft colors, soft natural detail, gentle contrast. Locked-off static camera on a tripod, frontal, eye level. No pan, no tilt, no zoom, no push-in, no reframing, no cut. Only the patient moves; the bed, pillow, rails, gown, and monitor stay exactly where they are. He has only one pulse oximeter clip and one wristband, both on the hand on the right side of the frame; they never come off, move, or duplicate. The IV line stays on that same forearm. The ECG electrode pads and their red and green leads stay attached at his collar. The nasal cannula stays in both nostrils and looped over his ears. Dynamic Description: The patient begins in the exact pose of the first frame, {start pose, naming "the hand on the right side of the frame (the hand with the oximeter clip)"}. Only this hand moves. His other hand stays resting still on the blanket the entire time. All movements are slow and small, spread evenly across the full {15|30} seconds, with still pauses between them where he only breathes and blinks. {Beats} {Ending pose}, matching the last frame. His chest rises and falls slightly fast under the gown throughout. His head stays against the pillow. Static Description: The ICU room as shown in the first and last frames. Vital signs monitor behind the bed. No other people in the room. Audio: {Two low, unintelligible mutters, no clear words. | A faint, hoarse whisper: "…" Then one low, unintelligible mutter.} Quiet quick breathing, soft hiss of oxygen, steady monitor beeps.
+```
+
+ZH:
+
+```
+风格与氛围：写实医疗纪录片质感。视频严格从所提供的首帧开始，并严格以所提供的尾帧结束，全程构图、光线与色彩保持不变。柔和均匀的正面光，面部与双手清晰，色彩自然柔和，细节柔和自然，对比度适中。三脚架固定机位，正面平视。无横摇、无纵摇、无变焦、无推镜、无重新构图、无剪切。画面中只有患者在动；病床、枕头、护栏、病号服与监护仪均保持原位。他只有一个血氧夹和一条腕带，均在画面右侧那只手上；从不脱落、移位或重复出现。输液管保持在同一前臂上。领口处的心电电极片及红绿导线全程贴附不动。鼻导管全程插在双侧鼻孔内并挂在双耳上。动态描述：患者以首帧姿态开始，{起始姿态，手称为"画面右侧那只手（夹着血氧夹的手）"}。只有这只手在动。他的另一只手全程静静搭在被子上不动。所有动作缓慢细微，均匀分布在整整{15|30}秒内，动作之间留有静止停顿，其间只有呼吸与眨眼。{动作节拍}{结束姿态}，与尾帧一致。全程胸口在病号服下起伏略快。头部始终贴着枕头。静态描述：病房与首帧和尾帧所示一致。床后为生命体征监护仪。病房内无其他人。音频：{两次低沉含混的喃喃声，听不清字句。| 微弱沙哑的低语："…" 随后一次低沉含混的喃喃声。}轻微短促的呼吸，轻微氧气嘶声，监护仪规律提示音。
+```
+
+For a woman character, change he/his to she/her (她) throughout.
+
+## 8. Lock sentences
+
+Write one lock sentence per prop, in this shape, and paste it into every clip:
+
+> {Pronoun} has only one {prop}, {exact place by screen side}; it never comes off, moves, or duplicates.
+
+For worn or attached props: "The {prop} stays {attached where} throughout." For fixed objects: "The {object} stays exactly where it is." For screens: "The {screen} display stays as it is in the frames." Never state numbers in the clip prompt; they live in the frames.
+
+For a prop that is picked up and put back: "There is only one {prop}. Only the hand on the {side} side of the frame picks it up, and it puts it back in the same place on the {surface}; {liquid state, e.g. 'the tea level stays the same, no steam'}." If the clip ends with the prop in the hand, the end frame shows it there, and the next clip's lock sentence starts from that.
+
+For windows and lamps: "The light through the window stays the same throughout." Clocks: leave them out, or "the clock has no visible hands".
+
+Why each lock block exists:
+
+| Block | Prevents |
+| --- | --- |
+| begins/ends exactly on the provided frames | reframing at frame 1, drift toward the prompt |
+| No pan … no cut; only the person moves | camera drift, zoom, push-in |
+| one {prop}, on the hand on the {side} side of the frame | props vanishing, or duplicating onto the other hand |
+| worn/attached props stay attached | tubing, leads, glasses dissolving after a hand passes near them |
+| only this hand moves; the other hand stays still | the wrong hand performing the action |
+| slow and small, still pauses, body anchor | exaggerated, horror-like motion |
+| screens stay as in the frames (no numbers in the prompt) | the prompt overriding the frame's numbers |
+| natural soft colors, soft natural detail | saturation and sharpening creep |
+
+Hand actions that keep props stable:
+- reach sideways at chest height, not toward the lens
+- keep a clipped finger loosely curled
+- pinch with the thumb and middle finger
+- keep the fingers "loosely together" when brushing
+
+Spread-finger grabs toward the camera are the most common cause of a lost hand prop.

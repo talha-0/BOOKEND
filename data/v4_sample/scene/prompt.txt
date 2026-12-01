@@ -1,0 +1,5 @@
+Remove the man completely so the hospital bed is empty, with no person in it. Show the empty ICU bed as it would look without him: the cream pillow with a slight dent where a head rested, pale blue sheets, and a white blanket folded down over the lower half of the bed, with the head of the bed raised about 30 degrees.
+
+Remove every patient item too: no gown, no nasal cannula, no ECG leads, no pulse oximeter or its cable, no IV line, no wristband.
+
+Keep everything else exactly the same: the camera position and angle, framing and lens, the bed frame, the metal side rails, the beige curtain, the wall equipment, the vital-signs monitor at the top centre behind the bed showing HR 112, SpO2 94%, BP 152/88 with its waveforms, and the lighting and colours. Photorealistic, natural soft colours, soft natural detail, no oversaturation, no sharpening, no text.
