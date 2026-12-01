@@ -31,6 +31,12 @@ We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera 
 - End frames are measured before use. Every raw candidate came out **6–19% more saturated** than the opening frame. After correction they sit at 1.00–1.02× brightness, 0.93–1.03× saturation and 0.95–1.05× room sharpness.
 - Identity holds across all 24 clips, and the five worn props (oximeter, wristband, IV line, cannula, ECG pads) stay in place on the same hand. The ECG lead clips and the wristband print change slightly.
 
+<p align="center">
+  <img src="assets/v1_vs_v4.jpg" alt="Naive chaining (V1) against BOOKEND (V4) at 0:00, 1:30, 3:00 and 4:40" width="100%">
+</p>
+
+*Naive chaining against BOOKEND at the same four times. Top: the project's first video (V1, first pass). By 3:00 the patient is a different man, the picture is over-sharpened and warmer, the camera has moved closer, the pulse oximeter has left his finger and the monitor readings have changed. Bottom: V4, made with BOOKEND. Each video shows the full frame and a zoom on the face; frames are raw generator output, only resized. The two videos show different characters and behaviours, so this illustrates the drift; it is not a controlled comparison.*
+
 **Limitations** (measured on the same video, see [`data/v4_sample/qc/`](data/v4_sample/qc)):
 
 - The gown's fine pattern drifts from faint grey to bolder purple from about 1:15, reaching 1.6–2× contrast, although every end frame keeps the original pattern.
