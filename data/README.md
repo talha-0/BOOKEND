@@ -43,5 +43,6 @@ All are ratios to the opening frame (1.00 = identical), measured on the static a
 
 ## Not included
 
-- The 24 raw clips, the full 30 fps and 120 fps videos, and the other three videos (V1–V3): see the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0).
+- The full V4 video and the naive-chaining baseline (V1), both at 120 fps: see the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0).
+- The 24 raw clips and the other case-study videos (V2, V3).
 - Rejected candidates, kept in the project's run folders.

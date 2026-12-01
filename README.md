@@ -105,7 +105,7 @@ See [`data/README.md`](data/README.md).
 | `data/v4_sample/video/` | first 30 s of V4 at 120 fps | 14 MB |
 | `data/v4_sample/build/` | the scripts that made V4 (end frames, chaining, assembly) | 28 KB |
 
-**Full videos:** the four 6-minute videos (30 fps and 120 fps) are attached to the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0) because of file size.
+**Full videos:** the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0) holds, at 120 fps, the full 6-minute V4 video made with BOOKEND and the naive-chaining baseline (V1, made before the method) that the results compare against.
 
 All people in the videos are synthetic, generated from text prompts; no patient data is involved.
 
