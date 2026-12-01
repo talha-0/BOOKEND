@@ -24,7 +24,7 @@ Nano Banana's 16:9 2k output is 2752×1536. Every image used as a start or end f
 | `prompts/` | `end_<e>s_prompt.txt` (24 end-frame prompts), `wan<s>-<e>s_en.txt` (24 clip prompts) and `make_prompts.py`, which writes all of them from one pose table |
 | `frames/start/` | `start_0s.png` (opening frame = reference cropped to 16:9) and `correction_log.txt`: for every clip, what the start-frame correction measured and changed |
 | `frames/end/` | five of the 24 end frames as given to Wan (15, 90, 180, 270, 360 s) and `correction_log.txt` |
-| `qc/` | `measurements.csv` (all 72 end-frame candidates measured against the opening frame), `final.csv` (the 24 picks before and after correction), `face_sheet_mid.jpg` (face at the middle of every clip), `mid_sheet.jpg` (full frame at the middle of every clip), `gown_crops.jpg` and `drift_crops.jpg` (the limitations described in the main README) |
+| `qc/` | `measurements.csv` (all 71 end-frame candidates measured against the opening frame), `final.csv` (the 24 picks before and after correction), `face_sheet_mid.jpg` (face at the middle of every clip), `mid_sheet.jpg` (full frame at the middle of every clip), `gown_crops.jpg` and `drift_crops.jpg` (the limitations described in the main README) |
 | `video/` | `v4_first_30s_120fps.mp4`: the first 30 s of the final video at 120 fps |
 | `build/` | the scripts that made V4: `make_ends.ps1` (end-frame candidates), `measure_ends.py`, `finish_ends.py` (end-frame correction), `chain.ps1` (generate, extract, correct, next clip), `sheet.py`, `assemble_raw.py` |
 
