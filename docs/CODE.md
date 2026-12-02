@@ -69,7 +69,7 @@ Evidence: `D/frames/start/correction_log.txt` holds the line this printed at eac
 start_180s: room: brightness 1.016x of opening, sharpness 1.95x -> restored from the opening frame (37% of the frame) | face: skin detail 1.67x of reference -> 1.05x (gain 0.72) | garment: colour 0.9 away from reference ..., pattern 0.79x -> colour 0.0 away, pattern 0.95x
 ```
 
-Known limit: the pattern measure is brightness detail in one chest patch. It did not catch the change in the colour and weight of the gown's motifs in V4 (`D/qc/gown_crops.jpg`).
+Known limits: the room is only replaced where the frame still matches the opening frame, so parts of the static area that have changed (bed rails whose edges moved) are left alone and keep sharpening, to 4.6× by 6:00 in V4 (`analysis/data/room_sharpness_split_V4.txt`). And the pattern measure is brightness detail in one chest patch. It did not catch the change in the colour and weight of the gown's motifs in V4 (`D/qc/gown_crops.jpg`).
 
 ### `analyze_clips.py`: per-clip statistics
 
@@ -201,6 +201,7 @@ Definitions: late mean = mean of the last ⌊K/3⌋ clips; gain per clip = exp o
 | All end-frame candidates of V4 as returned by the image editor | `data/v4_sample/qc/measurements.csv` (71 rows) |
 | The chosen end frames before and after matching | `data/v4_sample/qc/final.csv` |
 | What each clip added to the face and room, and what the correction removed | `data/v4_sample/frames/start/correction_log.txt` |
+| Where the room's sharpness rise sits, and what the correction does and does not reset | `analysis/data/room_sharpness_split_V4.txt` |
 | Every clip began and ended on the frames it was given | `analysis/data/ssim/V4.csv`, `V2_rebuild.csv` |
 | The same face in every clip of V4 | `data/v4_sample/qc/face_sheet_mid.jpg` |
 | The gown-pattern drift (a measured limitation) | `data/v4_sample/qc/gown_crops.jpg`, `drift_crops.jpg` |

@@ -1,0 +1,9 @@
+Sharpness (mean squared Laplacian) of V4 raw last frames relative to the opening frame, by region. Static area = 06_qc/static_mask.png.
+raw last frame at 120 s: whole static area 1.82x | its interior (15 px in from the border) 1.69x | its border band 2.11x | outside static, face and torso 2.25x | blanket box 1.01x
+raw last frame at 240 s: whole static area 2.69x | its interior (15 px in from the border) 2.78x | its border band 2.50x | outside static, face and torso 2.94x | blanket box 1.54x
+raw last frame at 360 s: whole static area 3.37x | its interior (15 px in from the border) 3.55x | its border band 2.98x | outside static, face and torso 3.33x | blanket box 2.47x
+
+Split of the static area by what the start-frame correction did (replaced = pixels where the frame matches the opening frame; left alone = pixels that differ, e.g. bed rails whose edges changed):
+120 s: static area 33% of the frame; replaced by the correction 26% of the frame. Raw last frame, sharpness vs opening frame: whole static area 1.82x | replaced part 1.28x | part left alone (differs from the opening frame) 2.12x. After correction: whole static area 1.57x | replaced part 1.08x
+240 s: static area 33% of the frame; replaced by the correction 25% of the frame. Raw last frame, sharpness vs opening frame: whole static area 2.69x | replaced part 1.01x | part left alone (differs from the opening frame) 3.57x. After correction: whole static area 2.63x | replaced part 1.07x
+360 s: static area 33% of the frame; replaced by the correction 25% of the frame. Raw last frame, sharpness vs opening frame: whole static area 3.37x | replaced part 0.95x | part left alone (differs from the opening frame) 4.60x. After correction: whole static area 3.35x | replaced part 1.07x

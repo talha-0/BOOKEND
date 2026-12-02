@@ -166,7 +166,7 @@ x_ = lambda v: f"{v:.1f}×" if abs(v * 10 - round(v * 10)) < 1e-6 else f"{v:.2f}
 TT = list(range(0, 361, 60))
 
 # 1 model curves (Equations 8-10), not data
-c = Chart(900, 400, 0, 24, 0, 8, "number of clips chained, k", "expected squared error, in units of σ²", range(0, 25, 4), range(0, 9, 2), legend_rows=4)
+c = Chart(900, 400, 0, 24, 0, 8, "number of clips after the first, k", "expected squared error, in units of σ²", range(0, 25, 4), range(0, 9, 2), legend_rows=4)
 K = np.arange(0, 25)
 c.line([(k, k) for k in K], "#ea580c", "Eq. 8 · naive chaining: random walk, E‖e‖² = kσ²", dots=False)
 for lam, col in ((0.4, "#2563eb"), (0.8, "#059669")):
@@ -240,7 +240,7 @@ rng = np.random.default_rng(3)
 for i in range(4):
     lo, hi = lim[i]
     c.s.insert(2, f'<rect x="{c.X(i + 0.62):.1f}" y="{c.Y(hi):.1f}" width="{c.X(i + 1.38) - c.X(i + 0.62):.1f}" height="{c.Y(lo) - c.Y(hi):.1f}" fill="#ecfdf5" stroke="#a7f3d0"/>')
-    c.dots([(i + 0.82 + rng.uniform(-0.1, 0.1), r[i]) for r in e["candidates"]], "#b91c1c", "all 72 candidates as returned by the image editor" if i == 0 else None, r=2.8, opacity=0.55)
+    c.dots([(i + 0.82 + rng.uniform(-0.1, 0.1), r[i]) for r in e["candidates"]], "#b91c1c", "all 71 candidates as returned by the image editor" if i == 0 else None, r=2.8, opacity=0.55)
     c.dots([(i + 1.18 + rng.uniform(-0.07, 0.07), r[i]) for r in e["after"]], "#059669", "the 24 chosen frames after matching to the opening frame" if i == 0 else None, r=3.2, opacity=0.8)
 c.legend("#a7f3d0", "accepted range for each measure")
 c.save("end_frames")

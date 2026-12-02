@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="400" fill="#fff"/>
+<line x1="62" x2="882" y1="290.0" y2="290.0" stroke="#e5e7eb"/>
+<text x="55" y="294.0" text-anchor="end" fill="#374151">0</text>
+<line x1="62" x2="882" y1="221.0" y2="221.0" stroke="#e5e7eb"/>
+<text x="55" y="225.0" text-anchor="end" fill="#374151">2</text>
+<line x1="62" x2="882" y1="152.0" y2="152.0" stroke="#e5e7eb"/>
+<text x="55" y="156.0" text-anchor="end" fill="#374151">4</text>
+<line x1="62" x2="882" y1="83.0" y2="83.0" stroke="#e5e7eb"/>
+<text x="55" y="87.0" text-anchor="end" fill="#374151">6</text>
+<line x1="62" x2="882" y1="14.0" y2="14.0" stroke="#e5e7eb"/>
+<text x="55" y="18.0" text-anchor="end" fill="#374151">8</text>
+<line x1="62.0" x2="62.0" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="62.0" y="307" text-anchor="middle" fill="#374151">0</text>
+<line x1="198.7" x2="198.7" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="198.7" y="307" text-anchor="middle" fill="#374151">4</text>
+<line x1="335.3" x2="335.3" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="335.3" y="307" text-anchor="middle" fill="#374151">8</text>
+<line x1="472.0" x2="472.0" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="472.0" y="307" text-anchor="middle" fill="#374151">12</text>
+<line x1="608.7" x2="608.7" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="608.7" y="307" text-anchor="middle" fill="#374151">16</text>
+<line x1="745.3" x2="745.3" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="745.3" y="307" text-anchor="middle" fill="#374151">20</text>
+<line x1="882.0" x2="882.0" y1="14" y2="290" stroke="#f3f4f6"/>
+<text x="882.0" y="307" text-anchor="middle" fill="#374151">24</text>
+<rect x="62" y="14" width="820" height="276" fill="none" stroke="#9ca3af"/>
+<text x="472.0" y="326" text-anchor="middle" fill="#111827">number of clips after the first, k</text>
+<text transform="translate(15,152.0) rotate(-90)" text-anchor="middle" fill="#111827">expected squared error, in units of σ²</text>
+<polyline points="62.0,290.0 96.2,255.5 130.3,221.0 164.5,186.5 198.7,152.0 232.8,117.5 267.0,83.0 301.2,48.5 335.3,14.0 369.5,14.0 403.7,14.0 437.8,14.0 472.0,14.0 506.2,14.0 540.3,14.0 574.5,14.0 608.7,14.0 642.8,14.0 677.0,14.0 711.2,14.0 745.3,14.0 779.5,14.0 813.7,14.0 847.8,14.0 882.0,14.0" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+<line x1="62" x2="96" y1="342" y2="342" stroke="#ea580c" stroke-width="2.6"/>
+<text x="104" y="346" fill="#111827">Eq. 8 · naive chaining: random walk, E‖e‖² = kσ²</text>
+<polyline points="62.0,290.0 96.2,254.1 130.3,241.2 164.5,236.6 198.7,234.9 232.8,234.3 267.0,234.1 301.2,234.0 335.3,234.0 369.5,233.9 403.7,233.9 437.8,233.9 472.0,233.9 506.2,233.9 540.3,233.9 574.5,233.9 608.7,233.9 642.8,233.9 677.0,233.9 711.2,233.9 745.3,233.9 779.5,233.9 813.7,233.9 847.8,233.9 882.0,233.9" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="62" x2="96" y1="358" y2="358" stroke="#2563eb" stroke-width="2.6"/>
+<text x="104" y="362" fill="#111827">Eq. 10 · anchored, adherence λ = 0.4, anchor error σ_a² = 0.25σ²: levels off at 1.62σ²</text>
+<polyline points="62.0,290.0 96.2,250.0 130.3,248.4 164.5,248.3 198.7,248.3 232.8,248.3 267.0,248.3 301.2,248.3 335.3,248.3 369.5,248.3 403.7,248.3 437.8,248.3 472.0,248.3 506.2,248.3 540.3,248.3 574.5,248.3 608.7,248.3 642.8,248.3 677.0,248.3 711.2,248.3 745.3,248.3 779.5,248.3 813.7,248.3 847.8,248.3 882.0,248.3" fill="none" stroke="#059669" stroke-width="2.2"/>
+<line x1="62" x2="96" y1="374" y2="374" stroke="#059669" stroke-width="2.6"/>
+<text x="104" y="378" fill="#111827">Eq. 10 · anchored, adherence λ = 0.8, anchor error σ_a² = 0.25σ²: levels off at 1.21σ²</text>
+<polyline points="62.0,290.0 96.2,284.1 130.3,277.3 164.5,269.2 198.7,259.9 232.8,248.9 267.0,236.0 301.2,221.0 335.3,203.4 369.5,182.8 403.7,158.7 437.8,130.5 472.0,97.5 506.2,58.9 540.3,14.0" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="7 4"/>
+<line x1="62" x2="96" y1="390" y2="390" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="7 4"/>
+<text x="104" y="394" fill="#111827">Eq. 9 · processed feedback: a statistic grows as g^k (here g = 1.17, shown as g^k − 1)</text>
+</svg>
