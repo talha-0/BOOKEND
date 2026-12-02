@@ -43,10 +43,21 @@ We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera 
 
 *The same frames, cropped to the gown, the hand with its props, and the monitor. Naive chaining: the gown's fabric turns hard and ridged, the tape, IV dressing and wristband change shape and position, the hand has left the picture by 4:40, and the monitor's colours and readings change. BOOKEND: the gown keeps its cut, buttons and electrode pads, and the oximeter, IV line and wristband stay on the same hand. Two things still change in V4: the gown's printed pattern becomes bolder, and the monitor's digits do not stay at their starting values.*
 
+**Update: four further videos (V5–V8).** After V4 the correction was changed in three ways (the room reset tests structure instead of detail, soft surfaces are reduced toward the opening frame, fixed readouts are copied from it), a plain garment was used, and every end-frame candidate was reviewed by eye against a checklist. Four more six-minute videos (delirium or calm, man or woman, aged 40–50) were then made in one pass. Numbers are in [`analysis/data/V5`–`V8`](analysis/data) and [`analysis/build/build_e.json`](analysis/build/build_e.json).
+
+| | V4 | V5 | V6 | V7 | V8 |
+| --- | --- | --- | --- | --- | --- |
+| Sharpness, highest clip (relative to the first clip) | 1.37× | 1.25× | 1.12× | 1.22× | 1.18× |
+| Saturation, highest clip | 1.10× | 1.12× | 1.12× | 1.10× | 1.09× |
+| Last frame against its end frame (SSIM), lowest clip | 0.874 | 0.921 | 0.919 | 0.918 | 0.914 |
+| Static-area sharpness of the raw last frame at 6:00 (relative to the opening frame) | 3.46× | 1.12× | 1.17× | 1.17× | 1.16× |
+
+This is not a controlled comparison: several things changed at once, and each video was made once. Saturation did not improve. The room reset was incomplete at 11 of the 96 clip boundaries (1.2–1.5× after correction instead of about 1.0×) and recovered at the next ones; the cause is not established. The monitor's digits are reset only at clip boundaries and still change inside clips.
+
 **Limitations** (measured on the same video, see [`data/v4_sample/qc/`](data/v4_sample/qc)):
 
 - The gown's fine pattern drifts from faint grey to bolder purple from about 1:15, reaching 1.6–2× contrast, although every end frame keeps the original pattern.
-- Bedding and bed-rail edges outside the static area sharpen 2–3× by 6:00.
+- Bedding and bed-rail edges outside the static area sharpen 2–3× by 6:00 (in V4; the updated correction above addresses this).
 
 ## Pipeline
 

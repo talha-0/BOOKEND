@@ -69,7 +69,20 @@ Evidence: `D/frames/start/correction_log.txt` holds the line this printed at eac
 start_180s: room: brightness 1.016x of opening, sharpness 1.95x -> restored from the opening frame (37% of the frame) | face: skin detail 1.67x of reference -> 1.05x (gain 0.72) | garment: colour 0.9 away from reference ..., pattern 0.79x -> colour 0.0 away, pattern 0.95x
 ```
 
-Known limits: the room is only replaced where the frame still matches the opening frame, so parts of the static area that have changed (bed rails whose edges moved) are left alone and keep sharpening, to 4.6× by 6:00 in V4 (`analysis/data/room_sharpness_split_V4.txt`). And the pattern measure is brightness detail in one chest patch. It did not catch the change in the colour and weight of the gown's motifs in V4 (`D/qc/gown_crops.jpg`).
+Options added after V4, used for V5–V8:
+
+- `--room-test structure` (now the default; `detail` is the V4 rule). The V4 rule kept any static-area pixel that differed locally from the opening frame, so bed-rail edges that had only become sharper were never reset and reached 4.6× by 6:00 (`analysis/data/room_sharpness_split_V4.txt`). The new rule compares the two pictures after a 10-pixel blur and keeps only pixels whose local average brightness differs by 8 grey levels or more: a hand that moved in is kept, a sharper edge is reset. On V4's raw last frame at 6:00 the static-area reading after correction fell from 3.4× to 1.6×.
+- `--soften-rest LIMIT` reduces detail finer than 2 pixels outside the static area, the face box and the garment toward `LIMIT` times the opening frame's level. The gain is limited to 0.5–1.0, so detail is never added.
+- `--restore-box x,y,w,h` (repeatable) copies a fixed region, such as a monitor's digits, from the opening frame.
+- Covered patch: when the garment patch is more than 4 colour levels from the reference fabric (a hand lies over it), the garment is not measured or changed, and the report says `patch covered`.
+
+Evidence: `analysis/data/V5`–`V8/start_correction_log.txt` hold the line printed at every clip boundary of the four later videos (static-area sharpness of the raw last frame 1.03–1.73×, never building up; 3.46× in V4 by 6:00). Example (V5, boundary at 3:00):
+
+```
+start_180s: room: brightness 1.004x of opening, sharpness 1.24x -> restored from the opening frame (29% of the frame), static-area sharpness now 1.01x | face: skin detail 1.69x of reference -> 1.05x (gain 0.69) | garment: colour 0.8 away from reference (Cb +2.1 vs +2.8, Cr +6.2 vs +6.3), pattern 9.61x -> colour 0.0 away, pattern 4.13x (garment area 18% of the frame) | restored 1 fixed box(es) from the opening frame | other surfaces: fine detail 1.55x of opening -> 1.24x (gain 0.86)
+```
+
+Known limits: in V5–V8 the room reset was incomplete at 11 of 96 boundaries (1.2–1.5× after correction), recovering at the next ones; the cause is not established. And the pattern measure is brightness detail in one chest patch. It did not catch the change in the colour and weight of the gown's motifs in V4 (`D/qc/gown_crops.jpg`).
 
 ### `analyze_clips.py`: per-clip statistics
 
@@ -173,6 +186,8 @@ These are the exact scripts that made the fourth video. Paths inside them assume
 | `analysis/build/make_extra.py` | computed the within-clip samples, start-frame and end-frame chart data and the gown measure; it needs the full set of raw clips, which are not in the repository |
 | `analysis/build/extra.json` | its output |
 | `analysis/data/ssim/*.csv`, `analysis/build/ssim.json` | SSIM of every clip of V4 and of the V2 rebuild against the frames it was given, from `S/ssim_check.py` via `analysis/build/make_ssim.py` (needs the raw clips) |
+| `analysis/data/V5`–`V8/` | the four later videos: `analysis.csv` (per-clip statistics), `start_correction_log.txt`, `ssim_log.txt`, `end_frame_candidates.csv` (every measurement run, so second-round end times appear more than once), `end_frames_matched.csv` |
+| `analysis/build/build_e.json` | summary of those four videos (ranges, medians and the per-boundary series) |
 | `analysis/figures/` | the charts |
 
 Reproduce the summary table:

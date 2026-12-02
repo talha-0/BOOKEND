@@ -107,6 +107,15 @@ def main():
     p.add_argument("--garment-ref")
     p.add_argument("--pattern-max", type=float, default=1.6,
                    help="largest gain on the garment pattern; 1.0 = only ever soften it, never strengthen")
+    p.add_argument("--room-test", choices=["structure", "detail"], default="structure",
+                   help="how the room restoration decides that something moved into the static area: 'structure' "
+                        "(default) compares the pictures after a wide blur, so edges that only got sharper are reset; "
+                        "'detail' is the older rule, which leaves them alone")
+    p.add_argument("--restore-box", action="append", metavar="x,y,w,h",
+                   help="a region always copied from the opening frame (repeatable), e.g. a monitor's digits")
+    p.add_argument("--soften-rest", type=float, metavar="LIMIT",
+                   help="outside the static area, the face box and the garment: reduce fine detail to at most LIMIT "
+                        "times the opening frame's level (e.g. 1.15); detail is never added")
     p.add_argument("--ffmpeg", help="path to ffmpeg (default: $FFMPEG, PATH, or a Flowframes install)")
     p.add_argument("--debug")
     p.add_argument("--measure", action="store_true", help="only print the frame's measurements; write nothing")
@@ -122,6 +131,7 @@ def main():
     op = np.asarray(load(a.opening, size), np.float32)
     x = np.asarray(img, np.float32)
     notes = []
+    gmask = None
     static = np.asarray(Image.open(a.mask).convert("L").resize(size), np.float32) / 255 if a.mask else None
 
     # measurements that the report and the corrections share
@@ -139,11 +149,20 @@ def main():
         if not a.measure:
             x = x * np.clip(gains, 0.85, 1.15)
             # keep anything that is not the room (a hand or head that reached into the static area)
-            d = blur(np.abs(luma(x) - luma(op)), 6)
-            m = static * (d < 10)
+            if a.room_test == "detail":
+                # older rule: any local difference keeps the frame's pixels, so edges that only got sharper
+                # (bed rails) count as "changed" and are never reset
+                d = blur(np.abs(luma(x) - luma(op)), 6)
+                m = static * (d < 10)
+            else:
+                # compare the two pictures after a wide blur: an object that moved in changes the local average
+                # brightness; a rail or curtain edge that only became sharper does not, and is reset
+                d = np.abs(blur(luma(x), 10) - blur(luma(op), 10))
+                m = static * (d < 8)
             m = np.clip(blur((blur(m, 5) > 0.9).astype(np.float32), 5), 0, 1)
             x = x * (1 - m[..., None]) + op * m[..., None]
-            notes[-1] += f" -> restored from the opening frame ({m.mean() * 100:.0f}% of the frame)"
+            notes[-1] += (f" -> restored from the opening frame ({m.mean() * 100:.0f}% of the frame), "
+                          f"static-area sharpness now {sharp(x, static) / sharp(op, static):.2f}x")
             if a.debug:
                 Path(a.debug).mkdir(parents=True, exist_ok=True)
                 Image.fromarray((m * 255).astype(np.uint8)).save(Path(a.debug) / "room_mask.jpg")
@@ -167,10 +186,18 @@ def main():
         y, cb, cr = ycc(x)
         ccb, ccr, _ = garment_stats(x, gp)  # median: robust to a hand crossing the patch
         yy = float(np.median(y[gp[1]:gp[3], gp[0]:gp[2]]))
+        covered = float(np.hypot(ccb - rcb, ccr - rcr))
+    if a.garment_patch and a.torso and covered > 4.0:
+        # the patch does not show fabric (a hand or arm lies over it): its colour would select skin as "garment"
+        # and pull it toward the fabric colour, so the garment is left as it is and the readings are not used
+        notes.append(f"garment: patch covered (colour {covered:.1f} away from the reference fabric, most likely a hand "
+                     f"over it) -> garment not measured or changed")
+    elif a.garment_patch and a.torso:
         near = (np.hypot(blur(cb, 2) - ccb, blur(cr, 2) - ccr) < 3.0) & (np.abs(blur(y, 6) - yy) < 55)
         gm = np.zeros(y.shape, np.float32)
         gm[tb[1]:tb[3], tb[0]:tb[2]] = near[tb[1]:tb[3], tb[0]:tb[2]]
         gm = np.clip(blur((blur(gm, 5) > 0.6).astype(np.float32), 4), 0, 1)
+        gmask = gm
         st = garment_stats(x, gp, gm) or (ccb, ccr, rpat)
         dist = float(np.hypot(st[0] - rcb, st[1] - rcr))
         pg = float(np.clip(np.sqrt(rpat / max(st[2], 1e-6)), 0.5, a.pattern_max))
@@ -187,6 +214,47 @@ def main():
                           f"(garment area {gm.mean() * 100:.0f}% of the frame)")
             if a.debug:
                 Image.fromarray((gm * 255).astype(np.uint8)).save(Path(a.debug) / "garment_mask.jpg")
+
+    # fixed regions that must read exactly as in the opening frame at a clip boundary (e.g. a monitor's digits)
+    if a.restore_box and not a.measure:
+        x = np.asarray(img, np.float32)
+        for spec in a.restore_box:
+            bx = box(spec)
+            bm = np.zeros(x.shape[:2], np.float32)
+            bm[bx[1]:bx[3], bx[0]:bx[2]] = 1
+            bm = np.clip(blur(bm, 3), 0, 1)
+            x = x * (1 - bm[..., None]) + op * bm[..., None]
+        img = Image.fromarray(x.clip(0, 255).astype(np.uint8))
+        notes.append(f"restored {len(a.restore_box)} fixed box(es) from the opening frame")
+
+    # soft surfaces outside the room, face and garment (bedding, pillow): fine detail may only be reduced, never
+    # added, down to at most --soften-rest times the opening frame's level in the same region
+    if a.soften_rest:
+        x = np.asarray(img, np.float32)
+        region = np.ones(x.shape[:2], np.float32)
+        if static is not None:
+            region *= (static < 0.5)
+        if a.face:
+            fb = box(a.face)
+            region[fb[1]:fb[3], fb[0]:fb[2]] = 0
+        if gmask is not None:
+            region *= (gmask < 0.5)
+        sel = region > 0.5
+        y, cb, cr = ycc(x)
+        base = blur(y, 2.0)
+        yo = luma(op)
+        e_x = float(((y - base)[sel] ** 2).mean())
+        e_o = float(((yo - blur(yo, 2.0))[sel] ** 2).mean())
+        ratio = e_x / max(e_o, 1e-6)
+        gain = float(np.clip(np.sqrt(a.soften_rest / max(ratio, 1e-6)), 0.5, 1.0))
+        notes.append(f"other surfaces: fine detail {ratio:.2f}x of opening")
+        if not a.measure and gain < 0.999:
+            rf = np.clip(blur(region, 4), 0, 1)
+            y2 = base + (y - base) * (1 + rf * (gain - 1))
+            x = from_ycc(y2, cb, cr)
+            img = Image.fromarray(x.clip(0, 255).astype(np.uint8))
+            y3 = luma(np.asarray(img, np.float32))
+            notes[-1] += f" -> {float(((y3 - blur(y3, 2.0))[sel] ** 2).mean()) / max(e_o, 1e-6):.2f}x (gain {gain:.2f})"
 
     if not a.measure:
         img.save(a.output)

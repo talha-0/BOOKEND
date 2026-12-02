@@ -29,7 +29,10 @@ The only thing that changes is {pronoun} pose: {head position; gaze and expressi
 Unchanged from image 1: {every prop with its place, by side of the frame}, {screen line, e.g. "the monitor showing HR 112, SpO2 94%, BP 152/88"}. {Pronoun} other hand {rests still where}, as in image 1. {Condition and style card realism}, soft natural detail.
 ```
 
+Wording that prevents the commonest failures (details in `end-frame-review.md` § 5): name the acting hand by its prop and add "only that hand; the other hand stays flat and still on the {surface}, with no {prop} on it"; give a height limit for small gestures ("only the hand lifts a hand's width above the blanket, well below the chest and face"); add "no rings, earrings or other jewellery" when a hand is raised; add "jaw closed, lips firmly together" to any relaxed or slack expression; do not ask for palm up when something is taped to the back of the hand.
+
 Generate 3, crop them to 16:9, measure each with `anchor_frame.py --measure`, and pick by:
+- the checklist in `end-frame-review.md` § 2 first: a candidate with a prop, face, garment or room defect is out, whatever it measures
 - pose and hand position as planned; every prop present once, on the planned side
 - face closest to the reference
 - measurements inside the limits (brightness 0.97–1.03×, room sharpness 0.80–1.25×, saturation 0.92–1.08×, face detail 0.80–1.25×, garment colour within 2, pattern 0.70–1.40×), or the closest to them
