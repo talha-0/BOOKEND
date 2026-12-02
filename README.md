@@ -52,7 +52,7 @@ We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera 
 | Last frame against its end frame (SSIM), lowest clip | 0.874 | 0.921 | 0.919 | 0.918 | 0.914 |
 | Static-area sharpness of the raw last frame at 6:00 (relative to the opening frame) | 3.46× | 1.12× | 1.17× | 1.17× | 1.16× |
 
-This is not a controlled comparison: several things changed at once, and each video was made once. Saturation did not improve. The room reset was incomplete at 11 of the 96 clip boundaries (1.2–1.5× after correction instead of about 1.0×) and recovered at the next ones; the cause is not established. The monitor's digits are reset only at clip boundaries and still change inside clips.
+This is not a controlled comparison: several things changed at once, and each video was made once. Saturation did not improve. The room reset was incomplete at 11 of the 96 clip boundaries (1.13–1.54× after correction instead of about 1.0×) and recovered at the next ones; the cause is not established. The monitor's digits are reset only at clip boundaries and still change inside clips.
 
 **Limitations** (measured on the same video, see [`data/v4_sample/qc/`](data/v4_sample/qc)):
 

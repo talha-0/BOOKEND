@@ -82,7 +82,7 @@ Evidence: `analysis/data/V5`–`V8/start_correction_log.txt` hold the line print
 start_180s: room: brightness 1.004x of opening, sharpness 1.24x -> restored from the opening frame (29% of the frame), static-area sharpness now 1.01x | face: skin detail 1.69x of reference -> 1.05x (gain 0.69) | garment: colour 0.8 away from reference (Cb +2.1 vs +2.8, Cr +6.2 vs +6.3), pattern 9.61x -> colour 0.0 away, pattern 4.13x (garment area 18% of the frame) | restored 1 fixed box(es) from the opening frame | other surfaces: fine detail 1.55x of opening -> 1.24x (gain 0.86)
 ```
 
-Known limits: in V5–V8 the room reset was incomplete at 11 of 96 boundaries (1.2–1.5× after correction), recovering at the next ones; the cause is not established. And the pattern measure is brightness detail in one chest patch. It did not catch the change in the colour and weight of the gown's motifs in V4 (`D/qc/gown_crops.jpg`).
+Known limits: in V5–V8 the room reset was incomplete at 11 of 96 boundaries (1.13–1.54× after correction), recovering at the next ones; the cause is not established. And the pattern measure is brightness detail in one chest patch. It did not catch the change in the colour and weight of the gown's motifs in V4 (`D/qc/gown_crops.jpg`).
 
 ### `analyze_clips.py`: per-clip statistics
 
