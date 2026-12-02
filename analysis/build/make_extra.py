@@ -254,6 +254,16 @@ c.line([(r[0], r[1]) for r in g], "#0f172a", "contrast of the motifs in the same
 c.dots([(r[0], r[2]) for r in ge], "#059669", "colour strength of the motifs in the end frame given to each clip", r=3.6, opacity=0.9)
 c.save("gown_drift")
 
+# 9 SSIM of every V4 clip against the frames it was given (data from make_ssim.py)
+if (P / "build/ssim.json").exists():
+    sv = json.loads((P / "build/ssim.json").read_text(encoding="utf-8"))["V4"]
+    c = Chart(900, 380, 0, 360, 0.7, 1.0, "start time of the clip in the video (min:s)", "structural similarity (SSIM)", TT, [0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0], xfmt=mmss, yfmt=lambda v: f"{v:.2f}", legend_rows=3)
+    xs = [i * 15 for i in range(len(sv))]
+    c.line(list(zip(xs, [r[1] for r in sv])), "#0f172a", "first frame of the clip against the start frame it was given")
+    c.line(list(zip(xs, [r[2] for r in sv])), "#059669", "last frame of the clip against the end frame it was given")
+    c.line(list(zip(xs, [r[3] for r in sv])), "#9ca3af", "last frame against an unrelated end frame of the same video (baseline)", dash="5 4")
+    c.save("ssim")
+
 # ------------------------------------------------------------------ image figures
 F = lambda s, b=False: ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf" if b else "C:/Windows/Fonts/arial.ttf", s)
 Cw = R / "00_shared/characters/woman_v4"

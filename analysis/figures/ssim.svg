@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="380" fill="#fff"/>
+<line x1="62" x2="882" y1="286.0" y2="286.0" stroke="#e5e7eb"/>
+<text x="55" y="290.0" text-anchor="end" fill="#374151">0.70</text>
+<line x1="62" x2="882" y1="240.7" y2="240.7" stroke="#e5e7eb"/>
+<text x="55" y="244.7" text-anchor="end" fill="#374151">0.75</text>
+<line x1="62" x2="882" y1="195.3" y2="195.3" stroke="#e5e7eb"/>
+<text x="55" y="199.3" text-anchor="end" fill="#374151">0.80</text>
+<line x1="62" x2="882" y1="150.0" y2="150.0" stroke="#e5e7eb"/>
+<text x="55" y="154.0" text-anchor="end" fill="#374151">0.85</text>
+<line x1="62" x2="882" y1="104.7" y2="104.7" stroke="#e5e7eb"/>
+<text x="55" y="108.7" text-anchor="end" fill="#374151">0.90</text>
+<line x1="62" x2="882" y1="59.3" y2="59.3" stroke="#e5e7eb"/>
+<text x="55" y="63.3" text-anchor="end" fill="#374151">0.95</text>
+<line x1="62" x2="882" y1="14.0" y2="14.0" stroke="#e5e7eb"/>
+<text x="55" y="18.0" text-anchor="end" fill="#374151">1.00</text>
+<line x1="62.0" x2="62.0" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="62.0" y="303" text-anchor="middle" fill="#374151">0:00</text>
+<line x1="198.7" x2="198.7" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="198.7" y="303" text-anchor="middle" fill="#374151">1:00</text>
+<line x1="335.3" x2="335.3" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="335.3" y="303" text-anchor="middle" fill="#374151">2:00</text>
+<line x1="472.0" x2="472.0" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="472.0" y="303" text-anchor="middle" fill="#374151">3:00</text>
+<line x1="608.7" x2="608.7" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="608.7" y="303" text-anchor="middle" fill="#374151">4:00</text>
+<line x1="745.3" x2="745.3" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="745.3" y="303" text-anchor="middle" fill="#374151">5:00</text>
+<line x1="882.0" x2="882.0" y1="14" y2="286" stroke="#f3f4f6"/>
+<text x="882.0" y="303" text-anchor="middle" fill="#374151">6:00</text>
+<rect x="62" y="14" width="820" height="272" fill="none" stroke="#9ca3af"/>
+<text x="472.0" y="322" text-anchor="middle" fill="#111827">start time of the clip in the video (min:s)</text>
+<text transform="translate(15,150.0) rotate(-90)" text-anchor="middle" fill="#111827">structural similarity (SSIM)</text>
+<polyline points="62.0,23.5 96.2,22.9 130.3,22.3 164.5,22.4 198.7,22.4 232.8,22.3 267.0,22.3 301.2,22.3 335.3,22.2 369.5,22.2 403.7,22.3 437.8,22.4 472.0,22.4 506.2,22.4 540.3,22.3 574.5,22.1 608.7,22.0 642.8,22.1 677.0,22.1 711.2,22.1 745.3,22.0 779.5,22.1 813.7,21.9 847.8,21.9" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+<circle cx="62.0" cy="23.5" r="2.6" fill="#0f172a"/>
+<circle cx="96.2" cy="22.9" r="2.6" fill="#0f172a"/>
+<circle cx="130.3" cy="22.3" r="2.6" fill="#0f172a"/>
+<circle cx="164.5" cy="22.4" r="2.6" fill="#0f172a"/>
+<circle cx="198.7" cy="22.4" r="2.6" fill="#0f172a"/>
+<circle cx="232.8" cy="22.3" r="2.6" fill="#0f172a"/>
+<circle cx="267.0" cy="22.3" r="2.6" fill="#0f172a"/>
+<circle cx="301.2" cy="22.3" r="2.6" fill="#0f172a"/>
+<circle cx="335.3" cy="22.2" r="2.6" fill="#0f172a"/>
+<circle cx="369.5" cy="22.2" r="2.6" fill="#0f172a"/>
+<circle cx="403.7" cy="22.3" r="2.6" fill="#0f172a"/>
+<circle cx="437.8" cy="22.4" r="2.6" fill="#0f172a"/>
+<circle cx="472.0" cy="22.4" r="2.6" fill="#0f172a"/>
+<circle cx="506.2" cy="22.4" r="2.6" fill="#0f172a"/>
+<circle cx="540.3" cy="22.3" r="2.6" fill="#0f172a"/>
+<circle cx="574.5" cy="22.1" r="2.6" fill="#0f172a"/>
+<circle cx="608.7" cy="22.0" r="2.6" fill="#0f172a"/>
+<circle cx="642.8" cy="22.1" r="2.6" fill="#0f172a"/>
+<circle cx="677.0" cy="22.1" r="2.6" fill="#0f172a"/>
+<circle cx="711.2" cy="22.1" r="2.6" fill="#0f172a"/>
+<circle cx="745.3" cy="22.0" r="2.6" fill="#0f172a"/>
+<circle cx="779.5" cy="22.1" r="2.6" fill="#0f172a"/>
+<circle cx="813.7" cy="21.9" r="2.6" fill="#0f172a"/>
+<circle cx="847.8" cy="21.9" r="2.6" fill="#0f172a"/>
+<line x1="62" x2="96" y1="338" y2="338" stroke="#0f172a" stroke-width="2.6"/>
+<text x="104" y="342" fill="#111827">first frame of the clip against the start frame it was given</text>
+<polyline points="62.0,56.4 96.2,60.8 130.3,66.3 164.5,74.3 198.7,78.1 232.8,84.7 267.0,96.1 301.2,85.4 335.3,82.8 369.5,83.5 403.7,92.9 437.8,89.3 472.0,100.7 506.2,94.5 540.3,89.4 574.5,95.1 608.7,98.6 642.8,102.8 677.0,113.7 711.2,113.4 745.3,105.1 779.5,113.1 813.7,121.2 847.8,128.1" fill="none" stroke="#059669" stroke-width="2.2"/>
+<circle cx="62.0" cy="56.4" r="2.6" fill="#059669"/>
+<circle cx="96.2" cy="60.8" r="2.6" fill="#059669"/>
+<circle cx="130.3" cy="66.3" r="2.6" fill="#059669"/>
+<circle cx="164.5" cy="74.3" r="2.6" fill="#059669"/>
+<circle cx="198.7" cy="78.1" r="2.6" fill="#059669"/>
+<circle cx="232.8" cy="84.7" r="2.6" fill="#059669"/>
+<circle cx="267.0" cy="96.1" r="2.6" fill="#059669"/>
+<circle cx="301.2" cy="85.4" r="2.6" fill="#059669"/>
+<circle cx="335.3" cy="82.8" r="2.6" fill="#059669"/>
+<circle cx="369.5" cy="83.5" r="2.6" fill="#059669"/>
+<circle cx="403.7" cy="92.9" r="2.6" fill="#059669"/>
+<circle cx="437.8" cy="89.3" r="2.6" fill="#059669"/>
+<circle cx="472.0" cy="100.7" r="2.6" fill="#059669"/>
+<circle cx="506.2" cy="94.5" r="2.6" fill="#059669"/>
+<circle cx="540.3" cy="89.4" r="2.6" fill="#059669"/>
+<circle cx="574.5" cy="95.1" r="2.6" fill="#059669"/>
+<circle cx="608.7" cy="98.6" r="2.6" fill="#059669"/>
+<circle cx="642.8" cy="102.8" r="2.6" fill="#059669"/>
+<circle cx="677.0" cy="113.7" r="2.6" fill="#059669"/>
+<circle cx="711.2" cy="113.4" r="2.6" fill="#059669"/>
+<circle cx="745.3" cy="105.1" r="2.6" fill="#059669"/>
+<circle cx="779.5" cy="113.1" r="2.6" fill="#059669"/>
+<circle cx="813.7" cy="121.2" r="2.6" fill="#059669"/>
+<circle cx="847.8" cy="128.1" r="2.6" fill="#059669"/>
+<line x1="62" x2="96" y1="354" y2="354" stroke="#059669" stroke-width="2.6"/>
+<text x="104" y="358" fill="#111827">last frame of the clip against the end frame it was given</text>
+<polyline points="62.0,129.7 96.2,103.8 130.3,215.0 164.5,114.8 198.7,150.5 232.8,124.1 267.0,254.6 301.2,124.6 335.3,246.2 369.5,132.6 403.7,159.8 437.8,158.3 472.0,257.3 506.2,136.2 540.3,175.4 574.5,155.3 608.7,166.9 642.8,109.6 677.0,159.2 711.2,171.5 745.3,140.1 779.5,158.6 813.7,158.4 847.8,153.2" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-dasharray="5 4"/>
+<circle cx="62.0" cy="129.7" r="2.6" fill="#9ca3af"/>
+<circle cx="96.2" cy="103.8" r="2.6" fill="#9ca3af"/>
+<circle cx="130.3" cy="215.0" r="2.6" fill="#9ca3af"/>
+<circle cx="164.5" cy="114.8" r="2.6" fill="#9ca3af"/>
+<circle cx="198.7" cy="150.5" r="2.6" fill="#9ca3af"/>
+<circle cx="232.8" cy="124.1" r="2.6" fill="#9ca3af"/>
+<circle cx="267.0" cy="254.6" r="2.6" fill="#9ca3af"/>
+<circle cx="301.2" cy="124.6" r="2.6" fill="#9ca3af"/>
+<circle cx="335.3" cy="246.2" r="2.6" fill="#9ca3af"/>
+<circle cx="369.5" cy="132.6" r="2.6" fill="#9ca3af"/>
+<circle cx="403.7" cy="159.8" r="2.6" fill="#9ca3af"/>
+<circle cx="437.8" cy="158.3" r="2.6" fill="#9ca3af"/>
+<circle cx="472.0" cy="257.3" r="2.6" fill="#9ca3af"/>
+<circle cx="506.2" cy="136.2" r="2.6" fill="#9ca3af"/>
+<circle cx="540.3" cy="175.4" r="2.6" fill="#9ca3af"/>
+<circle cx="574.5" cy="155.3" r="2.6" fill="#9ca3af"/>
+<circle cx="608.7" cy="166.9" r="2.6" fill="#9ca3af"/>
+<circle cx="642.8" cy="109.6" r="2.6" fill="#9ca3af"/>
+<circle cx="677.0" cy="159.2" r="2.6" fill="#9ca3af"/>
+<circle cx="711.2" cy="171.5" r="2.6" fill="#9ca3af"/>
+<circle cx="745.3" cy="140.1" r="2.6" fill="#9ca3af"/>
+<circle cx="779.5" cy="158.6" r="2.6" fill="#9ca3af"/>
+<circle cx="813.7" cy="158.4" r="2.6" fill="#9ca3af"/>
+<circle cx="847.8" cy="153.2" r="2.6" fill="#9ca3af"/>
+<line x1="62" x2="96" y1="370" y2="370" stroke="#9ca3af" stroke-width="2.6" stroke-dasharray="5 4"/>
+<text x="104" y="374" fill="#111827">last frame against an unrelated end frame of the same video (baseline)</text>
+</svg>

@@ -5,9 +5,9 @@
 # The static mask is rebuilt from all clips made so far and limited to V2's mask of the same room, so it only shrinks.
 # Stops if an end frame is missing or a clip fails.
 param([int]$From = 0, [int]$To = 360)
-# $R is the project root, laid out by skills/character-video-pipeline/scripts/new_project.py (this script sits in <root>\<video>\_build)
+# $R is the project root, laid out by skills/bookend/scripts/new_project.py (this script sits in <root>\<video>\_build)
 $R = (Resolve-Path "$PSScriptRoot\..\..").Path; $V = "$R\V4_nondelirium_woman"; $C = "$R\00_shared\characters\woman_v4"
-$SK = "$env:USERPROFILE\.claude\skills\character-video-pipeline\scripts"; $env:PYTHONUTF8 = '1'
+$SK = "$env:USERPROFILE\.claude\skills\bookend\scripts"; $env:PYTHONUTF8 = '1'
 $ff = "$env:LOCALAPPDATA\Flowframes\FlowframesData\pkgs\av\ffmpeg.exe"; $ST = "$V\02_frames\start"; $mask = "$V\06_qc\static_mask.png"
 for ($s = $From; $s -lt $To; $s += 15) {
     $e = $s + 15; $name = "wan$s-$($e)s"; $run = "$V\04_raw\_runs\$name"

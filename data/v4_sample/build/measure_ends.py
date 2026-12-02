@@ -20,7 +20,7 @@ from PIL import Image
 
 V = Path(__file__).resolve().parents[1]
 R = V.parent
-SK = Path.home() / ".claude/skills/character-video-pipeline/scripts/anchor_frame.py"
+SK = Path.home() / ".claude/skills/bookend/scripts/anchor_frame.py"
 OPEN = V / "02_frames/start/start_0s.png"
 REF = R / "00_shared/characters/woman_v4/woman_v4_ref.png"
 MASK = R / "V2_delirium_woman/_redo/static_mask.png"  # same room and camera; V4's own mask is narrower still

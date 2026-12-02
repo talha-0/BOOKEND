@@ -70,14 +70,14 @@ We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera 
 ## Repository layout
 
 ```
-skills/character-video-pipeline/  the skill: this folder is what an agent loads
+skills/bookend/  the skill: this folder is what an agent loads
   SKILL.md                        the instructions the agent follows, step by step
   references/                     question menus, prompt templates, behaviour library, QC checklist, troubleshooting
   scripts/                        Python and PowerShell tools
   assets/project-template.md      project card template
   LICENSE.txt
 .claude-plugin/marketplace.json   lets Claude Code install the skill as a plugin
-dist/character-video-pipeline.zip the skill packed for upload
+dist/bookend.zip the skill packed for upload
 data/v4_sample/                   inputs, prompts, frames, measurements and a 30 s excerpt of V4
 analysis/                         per-clip measurements and the script that recomputes the results
 docs/CODE.md                      guide to every code file, with example output
@@ -86,7 +86,7 @@ assets/                           figures
 
 ## Install the skill
 
-The skill is the folder [`skills/character-video-pipeline`](skills/character-video-pipeline). Pick one way to install it.
+The skill is the folder [`skills/bookend`](skills/bookend). Pick one way to install it.
 
 **Claude Code, as a plugin** (run inside Claude Code):
 
@@ -99,12 +99,12 @@ The skill is the folder [`skills/character-video-pipeline`](skills/character-vid
 
 ```bash
 git clone https://github.com/talha-0/BOOKEND.git
-cp -r BOOKEND/skills/character-video-pipeline ~/.claude/skills/
+cp -r BOOKEND/skills/bookend ~/.claude/skills/
 ```
 
-**Claude apps (claude.ai or desktop), by upload:** download [`dist/character-video-pipeline.zip`](dist/character-video-pipeline.zip) and add it as a custom skill in the app's skill settings.
+**Claude apps (claude.ai or desktop), by upload:** download [`dist/bookend.zip`](dist/bookend.zip) and add it as a custom skill in the app's skill settings.
 
-**Any other agent that reads skills:** point it at `skills/character-video-pipeline/`; `SKILL.md` is the entry file.
+**Any other agent that reads skills:** point it at `skills/bookend/`; `SKILL.md` is the entry file.
 
 Then ask for a long video of one character in one place. The skill walks you through steps 0–9 with menus.
 
@@ -151,7 +151,7 @@ python analysis/build/make_figures.py
 ## Quick start
 
 ```bash
-S=skills/character-video-pipeline/scripts
+S=skills/bookend/scripts
 
 # 0. Project folders for matched videos, with clip slots
 python $S/new_project.py --root "My Project" --videos V1_delirium V2_control --prefix wan --length 360 --clip 15

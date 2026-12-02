@@ -1,9 +1,9 @@
 ---
-name: character-video-pipeline
+name: bookend
 description: "Interactive, step-by-step pipeline for long single-take AI videos (5–10+ min) of one consistent character in one fixed setting, chained from 15–30 s clips without the face, props or picture drifting. Any setting, character or style (worked example: an ICU patient with delirium). Guides the user through menus for the brief, style, an empty scene plate (Nano Banana), props with prop sheets (multiple angles, material breakdown, internals), detailed character questions, Soul Cinema faces added into the saved scene, the behaviour arc and clip plan, then per-clip start/end frames, Wan, Seedance or Kling prompts via Higgsfield, drift checks and assembly. Sets up folders for matched variants. Use it whenever someone plans or makes a long AI video of a person in one place, wants a character, scene, character sheet or prop sheet for one, asks for the next clip, uploads a clip or frame for review, or mentions character drift, start/end frames, chaining clips, Soul Cinema, Nano Banana, Wan, Seedance or Higgsfield."
 ---
 
-# Long-take character video pipeline
+# BOOKEND: long-take character video pipeline
 
 Make a long (5–10+ minute), single-shot, locked-camera video of one character in one setting by chaining short generated clips, so the character, props and image quality hold steady. The method was worked out on a 10-minute ICU delirium video for a research study. That project is the worked example throughout this skill. The setting, characters, props and style come from the user's answers, so it fits a hospital bed, a kitchen table, an office or a car equally well.
 
@@ -183,7 +183,7 @@ Check per clip (`references/qc-checklist.md`):
 - the garment's colour and pattern still match the garment sheet (compare crops of the chest and a sleeve with the opening frame; a slow change in a printed pattern is easy to miss clip by clip)
 - bedding, upholstery and other soft textures have not turned hard or over-sharp
 
-Run `scripts/analyze_clips.py --reference <ref>` on every batch. Flag sharpness above 2× or saturation above 1.15× the first clip, wrong sizes, and dark dips. For drifted runs, regenerate forward from the last good clip with anchored frames instead of hiding the drift with grading.
+Run `scripts/analyze_clips.py --reference <ref>` on every batch, and `python scripts/ssim_check.py <clip> --start start_<s>s.png --end end_<e>s.png --other <another end frame>` to see whether the clip began and ended on its frames (in the ICU project: about 0.99 at the start, 0.87–0.95 at the end, and always above the unrelated-frame baseline; a clip at or below its baseline did not follow its end frame). Flag sharpness above 2× or saturation above 1.15× the first clip, wrong sizes, and dark dips. For drifted runs, regenerate forward from the last good clip with anchored frames instead of hiding the drift with grading.
 
 ### Step 8: Post-production
 
@@ -250,6 +250,7 @@ During intake, each turn is the progress marker, at most three lines confirming 
 - `scripts/contact_sheet.py`: tiles images side by side to compare candidates.
 - `scripts/extract_frame.py`: last (or first) frame of a clip to PNG.
 - `scripts/analyze_clips.py`: sharpness, saturation, brightness, size, fps and dark dips per clip, plus a face contact sheet against the reference.
+- `scripts/ssim_check.py`: structural similarity between a clip's first and last frames and the start and end frames it was given, with an optional unrelated-frame baseline.
 - `scripts/fix_clips.py`: batch per-clip grades, frame rate, size, joined output.
 - `scripts/check_end_frame.py`: face-and-neck texture of the start frame and each end-frame candidate against the character reference, plus a side-by-side sheet.
 - `scripts/anchor_frame.py`: the main frame tool. Builds the static mask from clips; measures a frame against the opening frame and the references; corrects it by region (room restored from the opening frame, face detail to the reference, garment colour and pattern matched). Used on every end frame and every start frame.
@@ -261,4 +262,4 @@ During intake, each turn is the progress marker, at most three lines confirming 
 
 Commands in the references show `hf_batch.py`. On Windows, run `hf_batch.ps1` with the same options (`-Model`, `-PromptFile`, `-Image a,b`, `-Param k=v,k=v`, `-Count`, `-Out`, `-Tag`, `-Sheet`).
 
-All scripts need Python 3 and ffmpeg. They find ffmpeg from `--ffmpeg`, the `FFMPEG` environment variable, `PATH`, or a Flowframes install. `analyze_clips.py`, `anchor_frame.py`, `check_end_frame.py`, `normalize_frame.py` and `assemble.py` also need `pip install numpy pillow`; `rife_interpolate.py` needs rife-ncnn-vulkan (bundled with Flowframes). `hf_batch.py` needs the Higgsfield CLI.
+All scripts need Python 3 and ffmpeg. They find ffmpeg from `--ffmpeg`, the `FFMPEG` environment variable, `PATH`, or a Flowframes install. `analyze_clips.py`, `anchor_frame.py`, `ssim_check.py`, `check_end_frame.py`, `normalize_frame.py` and `assemble.py` also need `pip install numpy pillow`; `rife_interpolate.py` needs rife-ncnn-vulkan (bundled with Flowframes). `hf_batch.py` needs the Higgsfield CLI.

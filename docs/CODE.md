@@ -2,7 +2,7 @@
 
 Every code file in this repository: what it does, what goes in and comes out, which part of the method it implements, and an example of its real output. Commands are run from the repository root. All example output below was produced from the files in this repository.
 
-Shorthand: `S/` = `skills/character-video-pipeline/scripts/`, `D/` = `data/v4_sample/`.
+Shorthand: `S/` = `skills/bookend/scripts/`, `D/` = `data/v4_sample/`.
 
 ## Contents
 
@@ -89,6 +89,22 @@ v4_first_30s_120fps 15-30s          1920x1080   120  1.08x  1.04x  1.01x
 
 Evidence: `analysis/data/<series>/report.txt` and `analysis.csv` are this tool's output for all six video series and the two arms of the controlled test.
 
+### `ssim_check.py`: did the clip begin and end on its frames?
+
+Structural similarity (SSIM, Wang et al. 2004) between a clip's first frame and the start frame it was given, and between its last frame and the end frame it was given. With `--other` it also compares the last frame with an unrelated frame of the same scene, as a baseline. Frames are converted to luma and reduced to 960×540; the window is the standard 11×11 Gaussian (sigma 1.5).
+
+```bash
+python S/ssim_check.py wan0-15s.mp4 --start start_0s.png --end end_15s.png --other end_75s.png
+```
+
+Real output for the first clip of V4:
+
+```
+wan0-15s.mp4: first frame vs start frame 0.989 | last frame vs end frame 0.953 | last frame vs unrelated frame 0.872
+```
+
+Evidence: `analysis/data/ssim/V4.csv` and `V2_rebuild.csv` hold the values for every clip (24 and 21). In V4 the end-frame score is 0.87–0.95 and above the baseline in all 24 clips. Two images can also be compared directly: `python S/ssim_check.py a.png b.png`.
+
 ### `normalize_frame.py` and `check_end_frame.py`: face detail
 
 `normalize_frame.py` defines the face-detail measure used throughout: energy finer than a 3-pixel Gaussian blur divided by energy between the 3- and 12-pixel blurs, inside a face crop. It can also soften the face only, and cap whole-frame sharpness. `check_end_frame.py` applies the measure to end-frame candidates against the character reference and writes a side-by-side sheet. Both are the simpler fallback to `anchor_frame.py` for scenes where no static area exists.
@@ -156,6 +172,7 @@ These are the exact scripts that made the fourth video. Paths inside them assume
 | `analysis/build/stats.json` | its output |
 | `analysis/build/make_extra.py` | computed the within-clip samples, start-frame and end-frame chart data and the gown measure; it needs the full set of raw clips, which are not in the repository |
 | `analysis/build/extra.json` | its output |
+| `analysis/data/ssim/*.csv`, `analysis/build/ssim.json` | SSIM of every clip of V4 and of the V2 rebuild against the frames it was given, from `S/ssim_check.py` via `analysis/build/make_ssim.py` (needs the raw clips) |
 | `analysis/figures/` | the charts |
 
 Reproduce the summary table:
@@ -184,6 +201,7 @@ Definitions: late mean = mean of the last ⌊K/3⌋ clips; gain per clip = exp o
 | All end-frame candidates of V4 as returned by the image editor | `data/v4_sample/qc/measurements.csv` (71 rows) |
 | The chosen end frames before and after matching | `data/v4_sample/qc/final.csv` |
 | What each clip added to the face and room, and what the correction removed | `data/v4_sample/frames/start/correction_log.txt` |
+| Every clip began and ended on the frames it was given | `analysis/data/ssim/V4.csv`, `V2_rebuild.csv` |
 | The same face in every clip of V4 | `data/v4_sample/qc/face_sheet_mid.jpg` |
 | The gown-pattern drift (a measured limitation) | `data/v4_sample/qc/gown_crops.jpg`, `drift_crops.jpg` |
 | Naive chaining against BOOKEND, frames | `assets/v1_vs_v4.jpg`, `assets/v1_vs_v4_details.jpg` |
@@ -192,5 +210,4 @@ Definitions: late mean = mean of the last ⌊K/3⌋ clips; gain per clip = exp o
 ## 6. What is not in the repository
 
 - The raw clips of the four videos and the first video's archive (file size). The full V4 video and the V1 video are in the v1.0 release.
-- The structural-similarity (SSIM) comparison of a clip's endpoint frames with the frames it was given. It was computed once during quality control of the first anchored clips and is not part of the released tools.
 - An identity metric. Faces are compared by eye on contact sheets.
