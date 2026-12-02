@@ -1,7 +1,7 @@
 # V4: three Nano Banana end-frame candidates per 15 s mark, built from the opening frame, the character reference,
 # the gown sheet and the oximeter sheet, then centre-cropped to 1920x1080. No other processing.
 param([int[]]$Ends = @(15..360 | Where-Object { $_ % 15 -eq 0 }))
-$R = (Resolve-Path "$PSScriptRoot\..\..").Path;  # project root, laid out by skill/character-video-pipeline/scripts/new_project.py; $V = "$R\V4_nondelirium_woman"; $C = "$R\00_shared\characters\woman_v4"
+$R = (Resolve-Path "$PSScriptRoot\..\..").Path;  # project root, laid out by skills/character-video-pipeline/scripts/new_project.py; $V = "$R\V4_nondelirium_woman"; $C = "$R\00_shared\characters\woman_v4"
 $ff = "$env:LOCALAPPDATA\Flowframes\FlowframesData\pkgs\av\ffmpeg.exe"; $env:PYTHONUTF8 = '1'
 foreach ($e in $Ends) {
     $tag = "end_$($e)s"; $run = "$V\02_frames\end\_takes\$tag"

@@ -1,0 +1,22 @@
+{
+  "name": "bookend",
+  "owner": {
+    "name": "Muhammad Talha Khan",
+    "url": "https://github.com/talha-0"
+  },
+  "metadata": {
+    "description": "BOOKEND: long single-take AI video of one consistent character, chained from short clips with both ends of every clip anchored to fixed references",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "bookend",
+      "description": "Step-by-step pipeline for minutes-long single-shot AI videos of one consistent character in one fixed setting: scene plate, prop and garment sheets, character references, measured end frames, region-corrected start frames, drift checks and assembly",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/character-video-pipeline"
+      ]
+    }
+  ]
+}

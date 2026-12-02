@@ -2,7 +2,7 @@
 
 Every code file in this repository: what it does, what goes in and comes out, which part of the method it implements, and an example of its real output. Commands are run from the repository root. All example output below was produced from the files in this repository.
 
-Shorthand: `S/` = `skill/character-video-pipeline/scripts/`, `D/` = `data/v4_sample/`.
+Shorthand: `S/` = `skills/character-video-pipeline/scripts/`, `D/` = `data/v4_sample/`.
 
 ## Contents
 
