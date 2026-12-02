@@ -1,0 +1,226 @@
+{
+ "V1_pass1_processed_feedback": {
+  "label": "A \u00b7 naive chaining, processed frames fed back (V1, first pass)",
+  "clips": 10,
+  "seconds": 284,
+  "sharp": {
+   "max": 3.76,
+   "min": 1.0,
+   "last": 3.76,
+   "mean_last_third": 3.417,
+   "growth_per_minute": 1.392,
+   "r2": 0.993,
+   "growth_per_30s_clip_from_45s": 1.174,
+   "r2_per_clip": 0.992
+  },
+  "sat": {
+   "max": 1.4,
+   "min": 1.0,
+   "last": 1.4,
+   "mean_last_third": 1.377,
+   "growth_per_minute": 1.084,
+   "r2": 0.972,
+   "growth_per_30s_clip_from_45s": 1.036,
+   "r2_per_clip": 0.985
+  },
+  "bright": {
+   "max": 1.21,
+   "min": 1.0,
+   "last": 1.21,
+   "mean_last_third": 1.18,
+   "growth_per_minute": 1.046,
+   "r2": 0.992
+  },
+  "sharp_plateau_fit": {
+   "q_inf": 2.495,
+   "rho": 0.71,
+   "rmse": 0.642
+  },
+  "off_size_clips": [],
+  "dark_dips": 0
+ },
+ "V1_naive": {
+  "label": "B \u00b7 raw last frame only, no end anchor in the loop (V1, second pass)",
+  "clips": 13,
+  "seconds": 374,
+  "sharp": {
+   "max": 1.52,
+   "min": 1.0,
+   "last": 1.23,
+   "mean_last_third": 1.153,
+   "growth_per_minute": 0.997,
+   "r2": 0.002
+  },
+  "sat": {
+   "max": 1.2,
+   "min": 0.97,
+   "last": 1.05,
+   "mean_last_third": 1.018,
+   "growth_per_minute": 0.99,
+   "r2": 0.074
+  },
+  "bright": {
+   "max": 1.13,
+   "min": 1.0,
+   "last": 1.13,
+   "mean_last_third": 1.107,
+   "growth_per_minute": 1.017,
+   "r2": 0.565
+  },
+  "sharp_plateau_fit": {
+   "q_inf": 1.28,
+   "rho": 0.3,
+   "rmse": 0.117
+  },
+  "off_size_clips": [
+   "wan285-315s.mp4",
+   "wan315-345s.mp4",
+   "wan345-375s.mp4"
+  ],
+  "dark_dips": 2
+ },
+ "V2_first_30s_clips": {
+  "label": "C \u00b7 both ends anchored, 30 s clips (V2, first build)",
+  "clips": 12,
+  "seconds": 360,
+  "sharp": {
+   "max": 1.54,
+   "min": 1.0,
+   "last": 1.32,
+   "mean_last_third": 1.422,
+   "growth_per_minute": 1.044,
+   "r2": 0.438
+  },
+  "sat": {
+   "max": 1.12,
+   "min": 0.97,
+   "last": 0.99,
+   "mean_last_third": 0.985,
+   "growth_per_minute": 0.984,
+   "r2": 0.315
+  },
+  "bright": {
+   "max": 1.12,
+   "min": 1.0,
+   "last": 1.07,
+   "mean_last_third": 1.083,
+   "growth_per_minute": 1.009,
+   "r2": 0.295
+  },
+  "sharp_plateau_fit": {
+   "q_inf": 1.44,
+   "rho": 0.56,
+   "rmse": 0.055
+  },
+  "off_size_clips": [],
+  "dark_dips": 0
+ },
+ "V3": {
+  "label": "C \u00b7 both ends anchored, 30 s clips (V3)",
+  "clips": 12,
+  "seconds": 360,
+  "sharp": {
+   "max": 1.49,
+   "min": 1.0,
+   "last": 1.49,
+   "mean_last_third": 1.455,
+   "growth_per_minute": 1.052,
+   "r2": 0.592
+  },
+  "sat": {
+   "max": 1.02,
+   "min": 0.96,
+   "last": 1.02,
+   "mean_last_third": 1.0,
+   "growth_per_minute": 1.003,
+   "r2": 0.067
+  },
+  "bright": {
+   "max": 1.05,
+   "min": 1.0,
+   "last": 1.03,
+   "mean_last_third": 1.03,
+   "growth_per_minute": 1.002,
+   "r2": 0.066
+  },
+  "sharp_plateau_fit": {
+   "q_inf": 1.455,
+   "rho": 0.58,
+   "rmse": 0.03
+  },
+  "off_size_clips": [],
+  "dark_dips": 0
+ },
+ "V2_redo": {
+  "label": "D \u00b7 corrected start frames, 15 s clips (V2, rebuild)",
+  "clips": 23,
+  "seconds": 360,
+  "sharp": {
+   "max": 1.25,
+   "min": 1.0,
+   "last": 1.15,
+   "mean_last_third": 1.183,
+   "growth_per_minute": 1.012,
+   "r2": 0.216
+  },
+  "sat": {
+   "max": 1.08,
+   "min": 0.99,
+   "last": 1.02,
+   "mean_last_third": 1.039,
+   "growth_per_minute": 1.001,
+   "r2": 0.004
+  },
+  "bright": {
+   "max": 1.03,
+   "min": 0.98,
+   "last": 1.0,
+   "mean_last_third": 1.001,
+   "growth_per_minute": 0.999,
+   "r2": 0.031
+  },
+  "sharp_plateau_fit": {
+   "q_inf": 1.16,
+   "rho": 0.0,
+   "rmse": 0.034
+  },
+  "off_size_clips": [],
+  "dark_dips": 7
+ },
+ "V4": {
+  "label": "D \u00b7 corrected start frames and measured end frames, 15 s clips (V4)",
+  "clips": 24,
+  "seconds": 360,
+  "sharp": {
+   "max": 1.37,
+   "min": 1.0,
+   "last": 1.35,
+   "mean_last_third": 1.318,
+   "growth_per_minute": 1.033,
+   "r2": 0.641
+  },
+  "sat": {
+   "max": 1.1,
+   "min": 1.0,
+   "last": 1.05,
+   "mean_last_third": 1.081,
+   "growth_per_minute": 1.008,
+   "r2": 0.417
+  },
+  "bright": {
+   "max": 1.01,
+   "min": 0.99,
+   "last": 1.01,
+   "mean_last_third": 1.002,
+   "growth_per_minute": 0.999,
+   "r2": 0.023
+  },
+  "sharp_plateau_fit": {
+   "q_inf": 1.29,
+   "rho": 0.78,
+   "rmse": 0.045
+  },
+  "off_size_clips": [],
+  "dark_dips": 0
+ }
+}

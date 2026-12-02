@@ -1,0 +1,20 @@
+Analysing 12 clip(s) ...
+
+clip                                     size   fps  sharp    sat bright  flags
+-------------------------------------------------------------------------------
+wan0-30s.mp4                        1920x1080    30  1.00x  1.00x  1.00x  
+wan30-60s.mp4                       1920x1080    30  1.18x  1.08x  1.03x  
+wan60-90s.mp4                       1920x1080    30  1.31x  1.12x  1.07x  
+wan90-120s.mp4                      1920x1080    30  1.35x  1.10x  1.08x  
+wan120-150s.mp4                     1920x1080    30  1.42x  0.97x  1.09x  
+wan150-180s.mp4                     1920x1080    30  1.38x  0.97x  1.09x  
+wan180-210s.mp4                     1920x1080    30  1.41x  0.97x  1.09x  
+wan210-240s.mp4                     1920x1080    30  1.54x  1.01x  1.12x  BRIGHT
+wan240-270s.mp4                     1920x1080    30  1.50x  0.99x  1.11x  BRIGHT
+wan270-300s.mp4                     1920x1080    30  1.48x  0.98x  1.09x  
+wan300-330s.mp4                     1920x1080    30  1.39x  0.98x  1.06x  
+wan330-360s.mp4                     1920x1080    30  1.32x  0.99x  1.07x  
+
+Ratios are relative to the first clip. Flags: SIZE not 1920x1080, FPS differs, SHARP >2x (SHARP!! >3x), SAT >1.15x, BRIGHT >10% off, DIP dark exposure dip.
+
+Saved paper\data\V2_first_30s_clips\analysis.csv and paper\data\V2_first_30s_clips\contact_sheet.jpg

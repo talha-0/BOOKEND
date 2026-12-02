@@ -76,6 +76,8 @@ skill/character-video-pipeline/   the method as an installable Claude Code skill
   scripts/                        Python and PowerShell tools (below)
   assets/project-template.md      project card template
 data/v4_sample/                   inputs, prompts, frames, measurements and a 30 s excerpt of V4
+analysis/                         per-clip measurements and the script that recomputes the results
+docs/CODE.md                      guide to every code file, with example output
 assets/bookend.svg                pipeline figure
 ```
 
@@ -120,6 +122,16 @@ See [`data/README.md`](data/README.md).
 **Full videos:** the [v1.0 release](https://github.com/talha-0/BOOKEND/releases/tag/v1.0) holds, at 120 fps, the full 6-minute V4 video made with BOOKEND and the V1 video, made before the method. In the V1 file, the first 1:45 is the original naive chain and the rest was regenerated from raw frames; the 3.76× figure above was measured on the original first-pass clips, which are not in the release.
 
 All people in the videos are synthetic, generated from text prompts; no patient data is involved.
+
+## Code guide and evidence
+
+[`docs/CODE.md`](docs/CODE.md) describes every code file: what it does, which part of the method it implements, what is automatic and what a person decides, and an example of its real output.
+
+[`analysis/`](analysis) holds the per-clip measurements of all six video series and the script that recomputes the summary numbers and drift charts from them:
+
+```bash
+python analysis/build/make_figures.py
+```
 
 ## Quick start
 

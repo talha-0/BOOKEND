@@ -1,0 +1,38 @@
+Analysing 23 clip(s) ...
+
+clip                                     size   fps  sharp    sat bright  flags
+-------------------------------------------------------------------------------
+wan0-30s.mp4                        1920x1080    30  1.00x  1.00x  1.00x  
+wan30-60s.mp4                       1920x1080    30  1.18x  1.08x  1.03x  
+wan45-60s_1.mp4                     1920x1080    30  1.12x  1.02x  1.00x  
+wan60-75s_1.mp4                     1920x1080    30  1.19x  1.03x  1.00x  DIP
+                                    dark dip 0.00s-2.20s, 5% darker
+wan75-90s_1.mp4                     1920x1080    30  1.11x  1.07x  1.00x  DIP
+                                    dark dip 0.00s-2.20s, 5% darker
+wan90-105s_1.mp4                    1920x1080    30  1.15x  1.05x  1.01x  DIP
+                                    dark dip 0.00s-1.80s, 5% darker
+wan105-120s_1.mp4                   1920x1080    30  1.12x  0.99x  1.00x  DIP
+                                    dark dip 0.00s-1.70s, 5% darker
+wan120-135s_1.mp4                   1920x1080    30  1.12x  1.05x  0.99x  
+wan135-150s_1.mp4                   1920x1080    30  1.17x  1.04x  0.99x  
+wan150-165s_1.mp4                   1920x1080    30  1.18x  1.04x  1.01x  DIP
+                                    dark dip 0.00s-5.80s, 6% darker
+wan165-180s_1.mp4                   1920x1080    30  1.17x  1.05x  0.99x  
+wan180-195s_1.mp4                   1920x1080    30  1.16x  1.05x  1.00x  
+wan195-210s_1.mp4                   1920x1080    30  1.15x  1.04x  0.98x  
+wan210-225s_1.mp4                   1920x1080    30  1.14x  1.03x  0.99x  
+wan225-240s_1.mp4                   1920x1080    30  1.13x  1.03x  1.01x  DIP
+                                    dark dip 0.00s-6.00s, 6% darker
+wan240-255s_1.mp4                   1920x1080    30  1.15x  1.05x  0.99x  
+wan255-270s_1.mp4                   1920x1080    30  1.15x  1.04x  0.99x  
+wan270-285s_1.mp4                   1920x1080    30  1.25x  1.03x  1.01x  
+wan285-300s_1.mp4                   1920x1080    30  1.23x  1.04x  1.02x  DIP
+                                    dark dip 0.00s-1.70s, 6% darker
+wan300-315s_1.mp4                   1920x1080    30  1.20x  1.04x  1.00x  
+wan315-330s_1.mp4                   1920x1080    30  1.16x  1.05x  1.00x  
+wan330-345s_1.mp4                   1920x1080    30  1.14x  1.05x  0.99x  
+wan345-360s_1.mp4                   1920x1080    30  1.15x  1.02x  1.00x  
+
+Ratios are relative to the first clip. Flags: SIZE not 1920x1080, FPS differs, SHARP >2x (SHARP!! >3x), SAT >1.15x, BRIGHT >10% off, DIP dark exposure dip.
+
+Saved paper\data\V2_redo\analysis.csv and paper\data\V2_redo\contact_sheet.jpg

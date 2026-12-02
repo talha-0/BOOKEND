@@ -1,0 +1,13 @@
+Analysing 5 clip(s) ...
+
+clip                                     size   fps  sharp    sat bright  flags
+-------------------------------------------------------------------------------
+wan0-30s.mp4                        1920x1080    30  1.00x  1.00x  1.00x  
+wan60-75s_1.mp4                     1920x1080    30  1.34x  1.08x  1.06x  
+wan75-90s_1.mp4                     1920x1080    30  1.41x  1.11x  1.05x  
+wan90-105s_1.mp4                    1920x1080    30  1.43x  1.13x  1.04x  
+wan105-120s_1.mp4                   1920x1080    30  1.49x  1.11x  1.05x  
+
+Ratios are relative to the first clip. Flags: SIZE not 1920x1080, FPS differs, SHARP >2x (SHARP!! >3x), SAT >1.15x, BRIGHT >10% off, DIP dark exposure dip.
+
+Saved paper\data\V2_ab_B\analysis.csv and paper\data\V2_ab_B\contact_sheet.jpg
