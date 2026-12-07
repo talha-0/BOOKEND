@@ -5,6 +5,8 @@
 *Muhammad Talha Khan, Anil Mathur*
 Behavioral Research Lab, Hofstra University
 
+Project page with videos: **https://talha-0.github.io/BOOKEND/**
+
 Paper: [BOOKEND: Bounding Open-ended Output with Keyframe Endpoints for Non-compounding Drift](#) *(link to be added)*
 
 ## Overview
