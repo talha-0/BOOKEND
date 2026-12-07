@@ -226,7 +226,7 @@
       <div class="ch"><h3>The first video fell apart</h3><p>Clips were chained the obvious way, each starting on the last frame of the one before. For a minute it worked. By three minutes it was <b>a different man</b>, and before the end the oximeter clip was gone from his finger.</p></div>
       <div class="ch"><h3>The drift was measurable</h3><p>Measured clip by clip, sharpness grew by about <b>17% every 30 seconds</b>, to 3.76× by the end. Each clip copied the last one's errors and added its own. Nothing ever reset them.</p></div>
       <div class="ch"><h3>So every clip got two anchors</h3><p>Each clip now ends on a picture drawn from references that never change, and starts on one too. A clip can still go wrong, but <b>its error stays in that clip</b>.</p></div>
-      <div class="ch"><h3>Ten patients later</h3><p>Each video exposed a new weak point: a gown pattern that crept, a face that aged, a room that shifted by a pixel. Each one became <b>a measurement and a check</b> in the pipeline.</p></div>
+      <div class="ch"><h3>Eleven patients later</h3><p>Each video exposed a new weak point: a gown pattern that crept, a face that aged, a room that shifted by a pixel, a clip that jumped into its last frame. Each one became <b>a measurement and a check</b> in the pipeline.</p></div>
     </div>
   </div>
 </section>
@@ -242,8 +242,8 @@
       <div class="num"><div class="v good">≤ 1.09×</div><div class="l">saturation of every clip in the two BOOKEND videos above</div></div>
     </div>
     <figure>
-      <img src="img/drift_sharpness.jpg" alt="Line chart: sharpness relative to the first clip over six minutes. Naive chaining climbs to 3.76 times; every anchored build stays below 1.6 times." loading="lazy">
-      <figcaption>Sharpness of each clip relative to the first clip, for the builds reported in the paper. The dashed red line is naive chaining. The other lines are successive versions of the method.</figcaption>
+      <img src="img/drift_sharpness.jpg" alt="Line chart: sharpness relative to the first clip over six minutes. Naive chaining climbs to 3.76 times; every anchored build stays below 1.6 times, and the latest stays near 1.0." loading="lazy">
+      <figcaption>Sharpness of each clip relative to the first clip, for the builds reported in the paper. The dashed red line is naive chaining. The other lines are successive versions of the method; the lowest line is the latest version (video 11), where each clip starts on the reviewed end frame.</figcaption>
     </figure>
   </div>
 </section>
@@ -305,14 +305,14 @@
 <section id="results">
   <div class="wrap">
     <h2>Measured across the project</h2>
-    <p class="lead">Ten videos of about six minutes were made as the method developed. This is not a controlled comparison: several things changed between versions and each video was made once.</p>
+    <p class="lead">Eleven videos of about six minutes were made as the method developed. This is not a controlled comparison: several things changed between versions and each video was made once.</p>
     <div class="tablewrap">
       <table>
         <tr><th>Build</th><th>How clips are chained</th><th class="r">Sharpness, highest clip</th><th class="r">Saturation, highest clip</th></tr>
         <tr><td>Naive chaining</td><td>last frame of a processed clip fed back</td><td class="r">3.76×</td><td class="r">1.40×</td></tr>
         <tr><td>Both ends anchored (video 4)</td><td>corrected last frame + measured end frame</td><td class="r">1.37×</td><td class="r">1.10×</td></tr>
         <tr><td>Updated correction (videos 5 to 8; the right-hand video above is video 8)</td><td>the same, with reviewed end frames</td><td class="r">1.12–1.25×</td><td class="r">1.09–1.12×</td></tr>
-        <tr><td>Reviewed-frame starts (middle video above)</td><td>each clip starts on the reviewed end frame</td><td class="r">1.02×</td><td class="r">1.06×</td></tr>
+        <tr><td>Reviewed-frame starts (videos 9 to 11; the middle video above is video 9)</td><td>each clip starts on the reviewed end frame</td><td class="r">1.03–1.09×</td><td class="r">1.05–1.08×</td></tr>
       </table>
     </div>
   </div>
@@ -325,6 +325,8 @@
       <li>Fine printed fabric patterns drift inside clips; the later videos use a plain garment for that reason.</li>
       <li>Screens with digits are only reset at clip boundaries and still change inside a clip.</li>
       <li>The image editor fails on some poses (raised arms, a head turned to profile). Those end frames are rejected by review and the pose is changed.</li>
+      <li>When each clip starts on the reviewed end frame there is a small step at every join, because the model's last frame is close to the end picture but not equal to it.</li>
+      <li>A clip can hold its start pose and jump to the end picture in its last two frames. This happened in 3 of 72 clips, where the prompt described a smaller movement than the two pictures needed. A check now finds it, and prompts written from the pictures avoided it in the last video.</li>
       <li>Every end frame is reviewed by eye. The measurements alone do not see a duplicated prop or an added ring.</li>
     </ul>
   </div>
