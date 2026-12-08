@@ -1,0 +1,62 @@
+end_s,candidate,bright (limits 0.97-1.03),sharp (limits 0.8-1.25),sat (limits 0.92-1.12),face (limits 0.8-1.25),gown_col (limits 0-2.0),pattern (limits 0.6-1.4),face_bright (limits 0.9-1.1),face_col (limits 0-4.0),room position after aligning,result
+15,a1,1.02,0.95,1.19,0.99,2.00,0.75,1.19,1.20,"median 0.09 px, 9 in 10 within 0.49 px on 46 of 51 tiles, boxes 0.0, 0.4, 0.3 px -> OK",OUT: sat face_bright
+15,a2,1.01,1.04,1.19,1.06,2.10,0.83,1.20,1.03,"median 0.11 px, 9 in 10 within 0.33 px on 48 of 51 tiles, boxes 0.0, 0.5, 0.5 px -> OK",OUT: sat gown_col face_bright
+30,a1,1.02,1.01,1.16,1.04,2.10,1.20,1.14,0.90,"median 0.12 px, 9 in 10 within 0.82 px on 48 of 51 tiles, boxes 0.0, 0.5, 0.2 px -> OK",OUT: sat gown_col face_bright
+30,a2,1.01,1.15,1.16,1.35,1.70,1.38,1.12,0.93,"median 0.14 px, 9 in 10 within 0.50 px on 45 of 51 tiles, boxes 0.1, 0.2, 0.3 px -> OK",OUT: sat face face_bright
+45,a1,1.02,0.97,1.18,0.95,2.00,1.09,1.20,0.94,"median 0.11 px, 9 in 10 within 0.66 px on 50 of 51 tiles, boxes 0.1, 0.3, 0.3 px -> OK",OUT: sat face_bright
+45,a2,1.02,0.99,1.14,0.81,1.80,1.11,1.20,1.24,"median 0.12 px, 9 in 10 within 0.73 px on 48 of 51 tiles, boxes 0.0, 0.3, 0.7 px -> OK",OUT: sat face_bright
+60,a1,1.01,0.88,1.17,1.07,1.90,0.72,1.19,0.94,"median 0.11 px, 9 in 10 within 0.64 px on 47 of 51 tiles, boxes 0.0, 0.6, 0.5 px -> OK",OUT: sat face_bright
+60,a2,1.02,0.96,1.16,1.05,1.80,0.77,1.20,1.07,"median 0.09 px, 9 in 10 within 0.70 px on 47 of 51 tiles, boxes 0.0, 0.2, 0.9 px -> OK",OUT: sat face_bright
+75,a1,1.02,1.12,1.16,1.07,1.40,1.45,1.19,1.08,"median 0.14 px, 9 in 10 within 0.64 px on 47 of 51 tiles, boxes 0.0, 0.5, 0.2 px -> OK",OUT: sat pattern face_bright
+75,a2,1.02,0.98,1.16,1.05,1.40,1.25,1.18,1.04,"median 0.13 px, 9 in 10 within 0.65 px on 45 of 51 tiles, boxes 0.0, 0.3, 0.2 px -> OK",OUT: sat face_bright
+90,a1,1.01,1.08,1.13,1.22,1.50,1.21,1.11,0.89,"median 0.16 px, 9 in 10 within 0.87 px on 41 of 51 tiles, boxes 0.1, 0.4, 0.3 px -> OK",OUT: sat face_bright
+90,a2,1.01,1.03,1.15,0.96,1.60,1.30,1.10,0.86,"median 0.08 px, 9 in 10 within 0.71 px on 46 of 51 tiles, boxes 0.0, 0.1, 0.2 px -> OK",OUT: sat face_bright
+105,a1,1.01,0.94,1.16,1.15,1.70,0.91,1.13,0.79,"median 0.10 px, 9 in 10 within 0.34 px on 50 of 51 tiles, boxes 0.0, 0.4, 0.3 px -> OK",OUT: sat face_bright
+105,a2,1.01,1.01,1.17,1.14,1.70,1.00,1.14,0.83,"median 0.09 px, 9 in 10 within 0.33 px on 48 of 51 tiles, boxes 0.0, 0.3, 0.8 px -> OK",OUT: sat face_bright
+120,a1,1.01,1.13,1.17,1.13,1.40,4.44,1.11,0.74,"median 0.21 px, 9 in 10 within 0.75 px on 48 of 51 tiles, boxes 0.0, 0.6, 0.2 px -> OK",OUT: sat pattern face_bright
+120,a2,1.02,1.08,1.11,1.08,1.60,1.07,1.11,1.00,"median 0.55 px, 9 in 10 within 0.87 px on 46 of 51 tiles, boxes 0.7, 0.2, 1.0 px -> OK",OUT: face_bright
+150,a1,1.02,1.05,1.16,1.10,1.70,1.29,1.23,1.12,"median 0.12 px, 9 in 10 within 0.72 px on 49 of 51 tiles, boxes 0.0, 0.1, 0.9 px -> OK",OUT: sat face_bright
+150,a2,1.02,1.01,1.16,1.14,1.80,1.18,1.14,1.17,"median 0.17 px, 9 in 10 within 0.69 px on 48 of 51 tiles, boxes 0.0, 0.3, 0.6 px -> OK",OUT: sat face_bright
+165,a1,1.01,0.93,1.13,1.01,1.40,1.28,1.12,0.85,"median 0.13 px, 9 in 10 within 0.73 px on 48 of 51 tiles, boxes 0.1, 0.2, 0.1 px -> OK",OUT: sat face_bright
+165,a2,1.01,0.97,1.12,1.09,1.40,1.18,1.17,1.04,"median 0.10 px, 9 in 10 within 0.49 px on 47 of 51 tiles, boxes 0.0, 0.2, 0.9 px -> OK",OUT: sat face_bright
+180,a1,1.02,0.98,1.15,1.03,1.60,2.48,1.18,0.99,"median 0.12 px, 9 in 10 within 0.41 px on 44 of 51 tiles, boxes 0.0, 0.6, 0.0 px -> OK",OUT: sat pattern face_bright
+180,a2,1.02,1.09,1.17,1.08,1.60,1.10,1.15,1.03,"median 0.15 px, 9 in 10 within 0.68 px on 48 of 51 tiles, boxes 0.0, 0.3, 1.7 px -> NOT in place (limit 1.0 px)",OUT: sat face_bright NOT-IN-PLACE
+195,a1,1.02,1.05,1.14,1.13,1.80,1.22,1.10,0.68,"median 0.14 px, 9 in 10 within 0.65 px on 47 of 51 tiles, boxes 0.0, 0.2, 0.6 px -> OK",OUT: sat face_bright
+195,a2,1.01,1.05,1.16,1.07,1.80,1.06,1.14,0.87,"median 0.12 px, 9 in 10 within 0.56 px on 44 of 51 tiles, boxes 0.1, 0.6, 0.1 px -> OK",OUT: sat face_bright
+210,a1,1.02,1.05,1.18,1.22,1.30,1.28,1.14,0.86,"median 0.11 px, 9 in 10 within 0.33 px on 48 of 51 tiles, boxes 0.1, 0.2, 0.6 px -> OK",OUT: sat face_bright
+210,a2,1.02,0.98,1.14,1.17,1.80,1.29,1.14,0.83,"median 0.19 px, 9 in 10 within 0.95 px on 48 of 51 tiles, boxes 0.1, 0.6, 0.7 px -> OK",OUT: sat face_bright
+225,a1,1.02,0.91,1.14,1.06,2.00,1.45,1.19,0.91,"median 0.14 px, 9 in 10 within 0.66 px on 50 of 51 tiles, boxes 0.0, 0.2, 0.8 px -> OK",OUT: sat pattern face_bright
+225,a2,1.02,1.05,1.15,1.04,1.90,1.25,1.19,0.94,"median 0.13 px, 9 in 10 within 0.60 px on 49 of 51 tiles, boxes 0.0, 0.1, 0.0 px -> OK",OUT: sat face_bright
+240,a1,1.01,0.95,1.17,1.00,1.80,0.82,1.19,1.08,"median 0.12 px, 9 in 10 within 0.57 px on 49 of 51 tiles, boxes 0.0, 0.2, 0.5 px -> OK",OUT: sat face_bright
+240,a2,1.01,1.03,1.18,1.15,1.90,0.89,1.19,1.08,"median 0.14 px, 9 in 10 within 0.61 px on 45 of 51 tiles, boxes 0.0, 0.5, 0.4 px -> OK",OUT: sat face_bright
+255,a1,1.00,1.14,1.16,1.02,1.60,1.32,1.21,0.84,"median 0.17 px, 9 in 10 within 0.64 px on 47 of 51 tiles, boxes 0.1, 0.2, 0.3 px -> OK",OUT: sat face_bright
+255,a2,1.02,1.16,1.16,1.12,1.80,1.40,1.15,0.84,"median 0.10 px, 9 in 10 within 0.30 px on 48 of 51 tiles, boxes 0.1, 0.5, 0.3 px -> OK",OUT: sat face_bright
+270,a1,1.02,1.06,1.17,0.95,2.00,1.08,1.22,1.10,"median 0.16 px, 9 in 10 within 0.73 px on 50 of 51 tiles, boxes 0.1, 0.1, 0.2 px -> OK",OUT: sat face_bright
+270,a2,1.02,1.05,1.15,1.00,2.00,1.14,1.16,1.02,"median 0.14 px, 9 in 10 within 0.60 px on 49 of 51 tiles, boxes 0.0, 0.3, 0.3 px -> OK",OUT: sat face_bright
+285,a1,1.01,1.08,1.17,0.99,2.10,1.45,1.19,1.13,"median 0.15 px, 9 in 10 within 0.75 px on 48 of 51 tiles, boxes 0.0, 0.2, 0.4 px -> OK",OUT: sat gown_col pattern face_bright
+285,a2,1.01,1.07,1.21,1.05,2.00,1.04,1.14,1.35,"median 0.11 px, 9 in 10 within 0.52 px on 50 of 51 tiles, boxes 0.1, 0.4, 0.4 px -> OK",OUT: sat face_bright
+300,a1,1.02,1.13,1.17,1.07,2.00,1.32,1.14,1.09,"median 0.12 px, 9 in 10 within 0.59 px on 49 of 51 tiles, boxes 0.0, 0.1, 0.4 px -> OK",OUT: sat face_bright
+300,a2,1.02,1.08,1.17,1.19,2.10,1.27,1.09,1.16,"median 0.10 px, 9 in 10 within 0.40 px on 48 of 51 tiles, boxes 0.0, 0.3, 0.7 px -> OK",OUT: sat gown_col
+315,a1,1.02,1.02,1.17,0.93,1.60,1.75,1.19,0.84,"median 0.14 px, 9 in 10 within 0.53 px on 47 of 51 tiles, boxes 0.0, 0.7, 0.1 px -> OK",OUT: sat pattern face_bright
+315,a2,1.02,1.06,1.16,0.99,1.60,3.20,1.16,1.16,"median 0.14 px, 9 in 10 within 0.56 px on 48 of 51 tiles, boxes 0.0, 0.3, 0.8 px -> OK",OUT: sat pattern face_bright
+330,a1,1.02,1.03,1.16,1.23,1.60,1.36,1.17,0.95,"median 0.14 px, 9 in 10 within 0.72 px on 45 of 51 tiles, boxes 0.0, 0.1, 0.2 px -> OK",OUT: sat face_bright
+330,a2,1.02,0.97,1.15,0.97,1.60,1.00,1.13,0.91,"median 0.12 px, 9 in 10 within 0.71 px on 47 of 51 tiles, boxes 0.0, 0.1, 0.9 px -> OK",OUT: sat face_bright
+345,a1,1.02,1.05,1.19,1.07,2.00,0.76,1.21,1.11,"median 0.12 px, 9 in 10 within 0.76 px on 49 of 51 tiles, boxes 0.0, 0.1, 0.2 px -> OK",OUT: sat face_bright
+345,a2,1.01,0.97,1.18,1.10,1.90,0.90,1.19,0.95,"median 0.10 px, 9 in 10 within 0.64 px on 50 of 51 tiles, boxes 0.0, 0.2, 0.3 px -> OK",OUT: sat face_bright
+360,a1,1.02,1.05,1.18,1.00,1.60,1.09,1.18,1.01,"median 0.15 px, 9 in 10 within 0.58 px on 47 of 51 tiles, boxes 0.1, 0.3, 0.1 px -> OK",OUT: sat face_bright
+360,a2,1.02,1.13,1.17,0.95,1.90,1.33,1.14,1.03,"median 0.12 px, 9 in 10 within 0.56 px on 49 of 51 tiles, boxes 0.0, 0.0, 0.3 px -> OK",OUT: sat face_bright
+30,g1,1.01,0.70,1.00,1.01,0.30,0.98,1.07,0.57,"median 0.77 px, 9 in 10 within 1.22 px on 32 of 51 tiles, boxes 1.1, 1.2, 1.1 px -> NOT in place (limit 1.0 px)",OUT: sharp NOT-IN-PLACE
+60,g1,1.01,0.80,0.95,1.14,1.40,1.15,1.01,0.66,"median 0.60 px, 9 in 10 within 1.06 px on 37 of 51 tiles, boxes 1.1, 0.9, 1.8 px -> NOT in place (limit 1.0 px)",OUT: NOT-IN-PLACE
+135,a1,1.01,0.98,1.15,0.99,1.70,1.16,1.17,1.07,"median 0.09 px, 9 in 10 within 0.56 px on 49 of 51 tiles, boxes 0.0, 0.1, 0.1 px -> OK",OUT: sat face_bright
+90,b1,1.02,1.09,1.16,1.03,1.60,1.02,1.17,1.04,"median 0.12 px, 9 in 10 within 0.37 px on 46 of 51 tiles, boxes 0.0, 0.6, 0.3 px -> OK",OUT: sat face_bright
+90,b2,1.02,1.02,1.14,1.07,1.70,1.37,1.07,0.81,"median 0.19 px, 9 in 10 within 0.81 px on 47 of 51 tiles, boxes 0.0, 0.1, 0.0 px -> OK",OUT: sat
+90,h1,1.00,0.78,0.98,0.96,0.60,0.98,1.00,0.75,"median 0.86 px, 9 in 10 within 1.22 px on 28 of 51 tiles, boxes 2.0, 0.8, 1.2 px -> NOT in place (limit 1.0 px)",OUT: sharp NOT-IN-PLACE
+120,b1,1.01,1.10,1.18,1.08,1.50,3.32,1.13,1.08,"median 0.15 px, 9 in 10 within 0.75 px on 47 of 51 tiles, boxes 0.0, 0.2, 0.2 px -> OK",OUT: sat pattern face_bright
+120,b2,1.01,0.95,1.14,1.03,2.10,1.00,1.11,0.82,"median 0.20 px, 9 in 10 within 0.91 px on 48 of 51 tiles, boxes 0.1, 0.0, 0.1 px -> OK",OUT: sat gown_col face_bright
+120,h1,1.00,1.05,1.03,1.00,0.90,2.30,0.97,0.41,"median 0.73 px, 9 in 10 within 1.23 px on 30 of 51 tiles, boxes 1.3, 1.2, 2.4 px -> NOT in place (limit 1.0 px)",OUT: pattern NOT-IN-PLACE
+135,b1,1.01,1.12,1.14,1.15,1.50,1.19,1.16,0.91,"median 0.12 px, 9 in 10 within 0.46 px on 50 of 51 tiles, boxes 0.0, 0.6, 0.1 px -> OK",OUT: sat face_bright
+135,b2,1.02,0.95,1.14,0.96,1.50,1.22,1.09,1.01,"median 0.13 px, 9 in 10 within 0.90 px on 47 of 51 tiles, boxes 0.0, 0.6, 0.7 px -> OK",OUT: sat
+135,h1,1.00,0.73,1.01,1.00,1.60,1.75,0.97,0.95,"median 0.98 px, 9 in 10 within 2.46 px on 29 of 51 tiles, boxes 2.1, 1.8, 1.7 px -> NOT in place (limit 1.0 px)",OUT: sharp pattern NOT-IN-PLACE
+255,b1,1.01,0.97,1.18,1.11,1.50,0.85,1.15,1.02,"median 0.13 px, 9 in 10 within 0.73 px on 50 of 51 tiles, boxes 0.0, 0.5, 0.0 px -> OK",OUT: sat face_bright
+255,b2,1.02,1.02,1.18,1.06,1.90,0.93,1.09,1.25,"median 0.13 px, 9 in 10 within 0.64 px on 48 of 51 tiles, boxes 0.0, 0.5, 0.1 px -> OK",OUT: sat
+255,h1,1.00,0.78,0.97,1.04,0.30,1.15,0.96,0.32,"median 1.01 px, 9 in 10 within 1.40 px on 41 of 51 tiles, boxes 0.8, 1.1, 1.6 px -> NOT in place (limit 1.0 px)",OUT: sharp NOT-IN-PLACE

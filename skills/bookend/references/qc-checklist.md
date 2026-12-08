@@ -37,6 +37,7 @@ Read the screens at full size; thumbnails hide changed digits.
 - [ ] Motion: small and slow, with no fast jumps (e.g. hand from forehead to chin in under 0.5 s); actions spread across the clip, not all in the first few seconds.
 - [ ] Speech: delivered as planned (e.g. whispered, not spoken aloud).
 - [ ] Ending pose matches the plan, so the next clip can start from it.
+- [ ] The clip glides into its end frame: `scripts/jump_check.py` reports no jump in the last frames (play the last second once as well).
 
 If one item fails on an otherwise good clip, re-roll with a new seed first. Change the prompt only if it fails twice.
 

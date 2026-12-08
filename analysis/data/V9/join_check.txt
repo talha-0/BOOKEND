@@ -1,0 +1,27 @@
+V9_delirium_man_60s_dark: 24 joins
+join  face step  skin bright  skin colour  skin detail of last frame  room sharpness of last frame
+  15s     5.5      1.10x         0.5          1.07x                      0.83x
+  30s     5.3      1.00x         0.8          1.08x                      0.79x
+  45s     5.1      1.12x         0.7          0.99x                      0.83x
+  60s     5.5      1.05x         0.4          1.20x                      0.81x
+  75s     5.1      1.09x         0.7          1.06x                      0.85x
+  90s     5.3      1.01x         0.3          1.06x                      0.77x
+ 105s     5.4      1.08x         0.5          1.19x                      0.79x
+ 120s     5.5      1.03x         0.9          1.08x                      0.83x
+ 135s     6.1      1.05x         0.6          1.19x                      0.78x
+ 150s     5.9      1.06x         0.1          1.02x                      0.82x
+ 165s     6.5      1.11x         1.2          1.11x                      0.80x
+ 180s     5.5      1.06x         0.3          1.04x                      0.76x
+ 195s     5.6      1.05x         0.5          1.17x                      0.88x
+ 210s     5.3      1.14x         0.4          1.19x                      0.83x
+ 225s     6.6      1.12x         1.0          1.05x                      0.77x
+ 240s     5.4      1.13x         0.1          1.01x                      0.82x
+ 255s     5.1      1.00x         0.4          1.11x                      0.83x
+ 270s     6.0      1.02x         1.2          1.08x                      0.84x
+ 285s     4.7      1.00x         0.4          0.92x                      0.77x
+ 300s     5.2      1.02x         0.1          1.01x                      0.80x
+ 315s     5.6      1.12x         1.0          0.87x                      0.78x
+ 330s     5.2      1.06x         0.3          1.02x                      0.75x
+ 345s     5.1      1.02x         0.5          0.92x                      0.80x
+ 360s     5.1      1.09x         0.1          1.06x                      0.82x
+median face step 5.4, max 6.6 | skin detail of last frames median 1.06x, max 1.20x | room sharpness median 0.81x, max 0.88x

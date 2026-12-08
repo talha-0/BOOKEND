@@ -44,3 +44,17 @@ Do not pass a frame with a prop, face or garment defect to have a pick. Change t
 - A garment pattern reading far above the limit usually means a hand, folds or a lead lies over the measured patch, not that the fabric changed. Look before rejecting.
 - When the patch is fully covered, `anchor_frame.py` reports "patch covered" and leaves the garment unmeasured and unchanged. Earlier versions treated the hand's skin as fabric and pulled its colour toward the garment.
 - A pattern reading a little below the lower limit on a plain garment (0.6–0.7×) is harmless: there is no pattern to lose, and matching never adds one.
+
+
+## Stricter review (added after the 60s-group ICU videos)
+
+Whatever is wrong in a picked frame is copied into two clips. Review at full size, not from thumbnails: put the opening frame first, then each candidate, with rows for the whole frame, the face and neck at 100%, and both hands. A doubtful frame is a rejected frame. Beyond the list above, reject for:
+
+- looking older than the opening frame (deeper or extra wrinkles, folds beside the mouth), any new mark (spot, mole, speck, sweat, shine, stubble, redness), new lines on the neck;
+- skin clearly lighter, darker or redder than the opening frame;
+- a bruise-like patch on an elbow or forearm (common when the arm is raised), extra tape or a second IV connector, tubing hanging below the ear (common when the head turns to profile), an extra arm;
+- the room not in place by the alignment tool.
+
+Poses that failed twice are replaced, not re-rolled a third time: keep the forearm supported and the head toward the camera. When the picked frame's pose differs from the wording, change the clip prompt to describe the picked frame.
+
+Other image editors: GPT Image 2.6 gave the truest skin tone and colour in a 14-frame comparison but was softer (0.68–0.84× room sharpness) and moved room objects 1–3 px unevenly, so every frame failed the alignment check.
