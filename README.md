@@ -56,6 +56,17 @@ We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera 
 
 This is not a controlled comparison: several things changed at once, and each video was made once. Saturation did not improve. The room reset was incomplete at 11 of the 96 clip boundaries (1.13–1.54× after correction instead of about 1.0×) and recovered at the next ones; the cause is not established. The monitor's digits are reset only at clip boundaries and still change inside clips.
 
+**Update: three further videos (V9–V11).** In these, each clip starts on the reviewed end frame of the clip before it, so no generated frame is given back to the generator. Three more six-minute videos were made (patients with dark skin: two aged 60–70, one aged 40–50). Numbers are in [`analysis/data/V9`–`V11`](analysis/data) and [`analysis/build/build_f.json`](analysis/build/build_f.json).
+
+| | V9 | V10 | V11 |
+| --- | --- | --- | --- |
+| Sharpness, range over the 24 clips (relative to the first clip) | 0.88–1.03× | 0.88–1.05× | 0.89–1.09× |
+| Saturation, highest clip | 1.06× | 1.05× | 1.08× |
+| Last frame against its end frame (SSIM), lowest clip | 0.959 | 0.960 | 0.954 |
+| Face step at a join (grey levels of 255), median / highest | 5.4 / 6.6 | 5.9 / 7.4 | 4.5 / 9.1 |
+
+Again not a controlled comparison. This build trades carried-over drift for a small step at every join. A new fault appeared: 3 of the 48 clips of V9 and V10 held their start pose and jumped to the end picture in the last two frames; `jump_check.py` finds this, and writing the clip prompt from the chosen end frame avoided it in all 24 clips of V11. The skill also gained `register_frame.py` (alignment check for end frames), `room_sound.py` (one room sound for the whole video), `grade_120fps.py` and `splice_120fps.py`.
+
 **Limitations** (measured on the same video, see [`data/v4_sample/qc/`](data/v4_sample/qc)):
 
 - The gown's fine pattern drifts from faint grey to bolder purple from about 1:15, reaching 1.6–2× contrast, although every end frame keeps the original pattern.
