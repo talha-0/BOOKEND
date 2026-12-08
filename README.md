@@ -24,7 +24,7 @@ BOOKEND bounds that drift by anchoring **both ends of every clip**:
 
 Each clip can still wander inside its 15 seconds, but it has to land on a frame drawn from the same references. Drift therefore stops building up from clip to clip.
 
-We apply BOOKEND to a clinical case study: four matched 6-minute, locked-camera videos of ICU patients, with and without delirium, made for a behavioural research study. Each video is chained from twenty-four 15 s clips (Wan 3.0) and then interpolated to 120 fps.
+We apply BOOKEND to a clinical case study: eleven 6-minute, locked-camera videos of ICU patients, with and without delirium, made for a behavioural research study. From the fourth video on, each is chained from twenty-four 15 s clips (Wan 3.0); all are interpolated to 120 fps.
 
 **Results** (the 6-minute calm-control video, V4, compared with the same project's first video, made by naive chaining):
 
@@ -166,7 +166,7 @@ All people in the videos are synthetic, generated from text prompts; no patient 
 
 [`docs/CODE.md`](docs/CODE.md) describes every code file: what it does, which part of the method it implements, what is automatic and what a person decides, and an example of its real output.
 
-[`analysis/`](analysis) holds the per-clip measurements of all six video series and the script that recomputes the summary numbers and drift charts from them:
+[`analysis/`](analysis) holds the per-clip measurements of every video series and the script that recomputes the summary numbers and drift charts from them:
 
 ```bash
 python analysis/build/make_figures.py
